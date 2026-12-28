@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>КПЯП. Групповой проект. Вариант 2 (Magazine)</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--card2:#1f232c;--text:#e8eaf0;--muted:#9aa3b2;--line:#2a2f3a;--acc:#6ea8ff;--acc2:#2b4a7a;--ok:#3ecf8e;--bad:#ff6b6b;--codebg:#0b0d11;--kw:#c792ea;--ty:#82aaff;--st:#c3e88d;--nu:#f78c6c;--ln:#5c6370;--pp:#ffcb6b}
+html[data-theme=light]{--bg:#f4f6fa;--card:#ffffff;--card2:#eef1f6;--text:#1b1f27;--muted:#5b6472;--line:#d9dee7;--acc:#1f5fd1;--acc2:#d6e4ff;--ok:#148a55;--bad:#c62828;--codebg:#f7f8fb;--kw:#8b2fc9;--ty:#1f5fd1;--st:#1d7a3a;--nu:#b4530a;--ln:#8a93a3;--pp:#8a5a00}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);max-width:100%;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 12px;display:flex;align-items:center;gap:8px}
+header h1{font-size:16px;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .sub{display:block;font-size:12px;color:var(--muted);font-weight:400}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.theme{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;font-size:14px;flex:none}
+main{padding:12px 12px calc(84px + env(safe-area-inset-bottom));max-width:900px;margin:0 auto}
+.panel{display:none}
+.panel.on{display:block}
+h2{font-size:20px;margin:4px 0 10px}
+h3{font-size:16px;margin:0 0 8px}
+.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
+.pills{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.pill.on{background:var(--acc2);border-color:var(--acc);color:var(--text);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.toolbar .fname{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{border:1px solid var(--line);background:var(--card2);border-radius:9px;padding:5px 10px;font-size:13px}
+.btn.on{border-color:var(--acc);background:var(--acc2)}
+.codewrap{background:var(--codebg);border:1px solid var(--line);border-radius:10px;overflow:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+pre.code{margin:0;padding:8px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.55;tab-size:4}
+pre.code .row{display:flex}
+pre.code .ln{flex:none;width:3em;padding-right:.6em;text-align:right;color:var(--ln);user-select:none;-webkit-user-select:none;border-right:1px solid var(--line);margin-right:.6em}
+pre.code .lc{flex:1;white-space:pre;padding-right:10px}
+pre.code:not(.wrap) wbr{display:none}
+pre.code.wrap .row{align-items:flex-start}
+pre.code.wrap .lc{white-space:pre-wrap;overflow-wrap:break-word;min-width:0}
+.k{color:var(--kw)} .t{color:var(--ty)} .s{color:var(--st)} .n{color:var(--nu)} .p{color:var(--pp)}
+details.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px}
+details.ex>summary{padding:12px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px}
+details.ex>summary::-webkit-details-marker{display:none}
+details.ex>summary:after{content:"+";color:var(--acc);font-weight:700}
+details.ex[open]>summary:after{content:"−"}
+details.ex .body{padding:0 12px 8px}
+details.ex ul,details.ex ol{margin:0;padding-left:20px}
+details.ex li{margin:0 0 8px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--card2);border-radius:5px;padding:1px 4px;overflow-wrap:anywhere}
+.diff-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.diff-item:last-child{border-bottom:0}
+.diff-item .num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc2);color:var(--acc);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.bench{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+.bar .lab{display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px;gap:8px}
+.bar .track{height:12px;background:var(--card2);border-radius:6px;overflow:hidden}
+.bar .fill{height:100%;background:var(--acc);border-radius:6px}
+.bar.best .fill{background:var(--ok)}
+.mem{display:grid;gap:8px;margin:8px 0}
+.mem .m{background:var(--card2);border-radius:10px;padding:8px}
+.mem .m b{display:block;margin-bottom:4px;font-size:14px}
+.cells{display:flex;flex-wrap:wrap;gap:3px}
+.cells span{font-family:ui-monospace,Menlo,monospace;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:var(--codebg)}
+.cells.gap{margin-top:3px}
+.search{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;margin-bottom:10px}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px}
+.prog .track{flex:1;height:8px;background:var(--card2);border-radius:4px;overflow:hidden}
+.prog .fill{height:100%;width:0;background:var(--ok);transition:width .2s}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
+.qa.done{border-color:var(--ok)}
+.qa .q{width:100%;text-align:left;background:none;border:0;padding:12px;display:flex;gap:8px;align-items:flex-start;font-weight:600}
+.qa .q .n{color:var(--acc);flex:none}
+.qa .a{display:none;padding:0 12px 10px;color:var(--text)}
+.qa.open .a{display:block}
+.qa .foot{display:none;padding:0 12px 12px}
+.qa.open .foot{display:flex}
+.qa .learn{border:1px solid var(--line);background:var(--card2);border-radius:9px;padding:6px 12px;font-size:14px}
+.qa.done .learn{border-color:var(--ok);color:var(--ok)}
+.hint{font-size:12px;color:var(--muted);margin:-4px 0 10px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:10px 12px;margin:0 0 8px;font-size:15px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--card))}
+.opt:disabled{opacity:1}
+.expl{display:none;border-left:3px solid var(--acc);padding:6px 10px;margin:4px 0 10px;background:var(--card2);border-radius:0 8px 8px 0;font-size:15px}
+.expl.show{display:block}
+.next{display:none;width:100%;border:0;background:var(--acc);color:#fff;border-radius:10px;padding:11px;font-weight:600;margin-top:4px}
+html[data-theme=light] .next{color:#fff}
+.next.show{display:block}
+.score{font-size:28px;font-weight:700;text-align:center;margin:8px 0}
+.center{text-align:center}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:6px}
+.empty{color:var(--muted);padding:12px;text-align:center}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--card);border-top:1px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+nav.tabs button{flex:1;min-width:0;background:none;border:0;padding:6px 2px;font-size:12px;color:var(--muted);border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button .ic{font-size:17px;line-height:1}
+nav.tabs button.on{color:var(--acc);background:var(--acc2);font-weight:600}
+@media (min-width:700px){pre.code{font-size:13.5px}header h1{font-size:18px}nav.tabs button{font-size:14px;flex-direction:row;justify-content:center;gap:6px}}
+</style>
+</head>
+<body>
+<header>
+<h1>КПЯП · Групповой проект<span class="sub">Вариант 2 — Magazine / Article</span></h1>
+<button class="theme" id="themeBtn">☀️ Светлая</button>
+</header>
+<main>
+<section class="panel" id="panel-p1">
+<h2>Часть 1</h2>
+<p class="lead">Классы Person, Article, Magazine, перечисление Frequency, индексатор и сравнение массивов.</p>
+<div id="part1"></div>
+</section>
+<section class="panel" id="panel-p2">
+<h2>Часть 2</h2>
+<p class="lead">Интерфейс IRateAndCopy, базовый класс Edition, ArrayList, DeepCopy, исключения и итераторы.</p>
+<div id="part2"></div>
+</section>
+<section class="panel" id="panel-razbor">
+<h2>Разбор</h2>
+<div id="razbor"></div>
+</section>
+<section class="panel" id="panel-qa">
+<h2>Вопросы на защиту</h2>
+<p class="hint">Нажми на вопрос, чтобы увидеть ответ.</p>
+<input class="search" id="qsearch" type="search" placeholder="Поиск по вопросам и ответам">
+<div class="prog"><span id="progText">0 / 16</span><div class="track"><div class="fill" id="progFill"></div></div></div>
+<div id="qalist"><div class="empty" id="qempty" style="display:none">Ничего не найдено</div></div>
+</section>
+<section class="panel" id="panel-quiz">
+<h2>Тест</h2>
+<div class="card" id="quizbox"></div>
+</section>
+</main>
+<nav class="tabs">
+<button data-tab="p1"><span class="ic">1️⃣</span><span>Часть 1</span></button>
+<button data-tab="p2"><span class="ic">2️⃣</span><span>Часть 2</span></button>
+<button data-tab="razbor"><span class="ic">🔍</span><span>Разбор</span></button>
+<button data-tab="qa"><span class="ic">❓</span><span>Вопросы</span></button>
+<button data-tab="quiz"><span class="ic">✅</span><span>Тест</span></button>
+</nav>
+<script type="application/json" id="data">{"codes": {"Part1/Person.cs": "using System;\n\nnamespace Part1\n{\n    class Person\n    {\n        private string firstName;\n        private string lastName;\n        private DateTime birthDate;\n\n        public Person(string firstName, string lastName, DateTime birthDate)\n        {\n            this.firstName = firstName;\n            this.lastName = lastName;\n            this.birthDate = birthDate;\n        }\n\n        public Person()\n        {\n            firstName = \"Иван\";\n            lastName = \"Иванов\";\n            birthDate = new DateTime(2000, 1, 1);\n        }\n\n        public string FirstName\n        {\n            get { return firstName; }\n            set { firstName = value; }\n        }\n\n        public string LastName\n        {\n            get { return lastName; }\n            set { lastName = value; }\n        }\n\n        public DateTime BirthDate\n        {\n            get { return birthDate; }\n            set { birthDate = value; }\n        }\n\n        public int Year\n        {\n            get { return birthDate.Year; }\n            set { birthDate = new DateTime(value, birthDate.Month, birthDate.Day); }\n        }\n\n        public override string ToString()\n        {\n            return firstName + \" \" + lastName + \", дата рождения: \" + birthDate.ToShortDateString();\n        }\n\n        public virtual string ToShortString()\n        {\n            return firstName + \" \" + lastName;\n        }\n    }\n}", "Part1/Frequency.cs": "namespace Part1\n{\n    enum Frequency\n    {\n        Weekly,\n        Monthly,\n        Yearly\n    }\n}", "Part1/Article.cs": "namespace Part1\n{\n    class Article\n    {\n        public Person Author { get; set; }\n        public string Title { get; set; }\n        public double Rating { get; set; }\n\n        public Article(Person author, string title, double rating)\n        {\n            Author = author;\n            Title = title;\n            Rating = rating;\n        }\n\n        public Article()\n        {\n            Author = new Person();\n            Title = \"Без названия\";\n            Rating = 0.0;\n        }\n\n        public override string ToString()\n        {\n            return \"Автор: \" + Author.ToString() + \", название: \" + Title + \", рейтинг: \" + Rating.ToString();\n        }\n    }\n}", "Part1/Magazine.cs": "using System;\nusing System.Text;\n\nnamespace Part1\n{\n    class Magazine\n    {\n        private string name;\n        private Frequency frequency;\n        private DateTime releaseDate;\n        private int circulation;\n        private Article[] articles;\n\n        public Magazine(string name, Frequency frequency, DateTime releaseDate, int circulation)\n        {\n            this.name = name;\n            this.frequency = frequency;\n            this.releaseDate = releaseDate;\n            this.circulation = circulation;\n            articles = new Article[0];\n        }\n\n        public Magazine()\n        {\n            name = \"Без названия\";\n            frequency = Frequency.Monthly;\n            releaseDate = new DateTime(2000, 1, 1);\n            circulation = 0;\n            articles = new Article[0];\n        }\n\n        public string Name\n        {\n            get { return name; }\n            set { name = value; }\n        }\n\n        public Frequency Frequency\n        {\n            get { return frequency; }\n            set { frequency = value; }\n        }\n\n        public DateTime ReleaseDate\n        {\n            get { return releaseDate; }\n            set { releaseDate = value; }\n        }\n\n        public int Circulation\n        {\n            get { return circulation; }\n            set { circulation = value; }\n        }\n\n        public Article[] Articles\n        {\n            get { return articles; }\n            set { articles = value; }\n        }\n\n        public double AverageRating\n        {\n            get\n            {\n                if (articles.Length == 0)\n                {\n                    return 0.0;\n                }\n                double sum = 0.0;\n                for (int i = 0; i \u003c articles.Length; i++)\n                {\n                    sum += articles[i].Rating;\n                }\n                return sum / articles.Length;\n            }\n        }\n\n        public bool this[Frequency value]\n        {\n            get { return frequency == value; }\n        }\n\n        public void AddArticles(params Article[] newArticles)\n        {\n            Article[] result = new Article[articles.Length + newArticles.Length];\n            for (int i = 0; i \u003c articles.Length; i++)\n            {\n                result[i] = articles[i];\n            }\n            for (int i = 0; i \u003c newArticles.Length; i++)\n            {\n                result[articles.Length + i] = newArticles[i];\n            }\n            articles = result;\n        }\n\n        public override string ToString()\n        {\n            StringBuilder sb = new StringBuilder();\n            sb.AppendLine(\"Название журнала: \" + name);\n            sb.AppendLine(\"Периодичность: \" + frequency.ToString());\n            sb.AppendLine(\"Дата выхода: \" + releaseDate.ToShortDateString());\n            sb.AppendLine(\"Тираж: \" + circulation.ToString());\n            sb.AppendLine(\"Статьи:\");\n            for (int i = 0; i \u003c articles.Length; i++)\n            {\n                sb.AppendLine(\"  \" + articles[i].ToString());\n            }\n            return sb.ToString();\n        }\n\n        public virtual string ToShortString()\n        {\n            return \"Название журнала: \" + name + \", периодичность: \" + frequency.ToString() +\n                \", дата выхода: \" + releaseDate.ToShortDateString() + \", тираж: \" + circulation.ToString() +\n                \", средний рейтинг: \" + AverageRating.ToString(\"F2\");\n        }\n    }\n}", "Part1/Program.cs": "using System;\n\nnamespace Part1\n{\n    class Program\n    {\n        static void Main(string[] args)\n        {\n            Magazine magazine = new Magazine();\n            Console.WriteLine(\"Объект Magazine, созданный конструктором без параметров (ToShortString):\");\n            Console.WriteLine(magazine.ToShortString());\n            Console.WriteLine();\n\n            Console.WriteLine(\"Значения индексатора:\");\n            Console.WriteLine(\"Frequency.Weekly: \" + magazine[Frequency.Weekly].ToString());\n            Console.WriteLine(\"Frequency.Monthly: \" + magazine[Frequency.Monthly].ToString());\n            Console.WriteLine(\"Frequency.Yearly: \" + magazine[Frequency.Yearly].ToString());\n            Console.WriteLine();\n\n            magazine.Name = \"Наука и жизнь\";\n            magazine.Frequency = Frequency.Weekly;\n            magazine.ReleaseDate = new DateTime(2026, 12, 1);\n            magazine.Circulation = 50000;\n            magazine.Articles = new Article[]\n            {\n                new Article(new Person(\"Илья\", \"Давидовский\", new DateTime(2008, 10, 19)), \"Космос\", 4.5),\n                new Article(new Person(\"Анна\", \"Петрова\", new DateTime(1995, 3, 12)), \"Роботы\", 3.8)\n            };\n            Console.WriteLine(\"Объект Magazine после присваивания значений всем свойствам (ToString):\");\n            Console.WriteLine(magazine.ToString());\n\n            magazine.AddArticles(\n                new Article(new Person(\"Петр\", \"Сидоров\", new DateTime(1990, 7, 5)), \"Океан\", 4.2),\n                new Article(new Person(\"Мария\", \"Козлова\", new DateTime(1988, 11, 23)), \"Лес\", 3.5));\n            Console.WriteLine(\"Объект Magazine после добавления статей методом AddArticles (ToString):\");\n            Console.WriteLine(magazine.ToString());\n\n            Console.WriteLine(\"Введите число строк nrow и число столбцов ncolumn через пробел, запятую или точку с запятой:\");\n            string input = Console.ReadLine();\n            string[] parts = input.Split(new char[] { ' ', ',', ';' }, StringSplitOptions.RemoveEmptyEntries);\n            int nrow = int.Parse(parts[0]);\n            int ncolumn = int.Parse(parts[1]);\n\n            Article[] oneDimensional = new Article[nrow * ncolumn];\n            Article[,] rectangular = new Article[nrow, ncolumn];\n            Article[][] jagged = new Article[nrow][];\n            for (int i = 0; i \u003c nrow; i++)\n            {\n                jagged[i] = new Article[ncolumn];\n            }\n\n            for (int i = 0; i \u003c oneDimensional.Length; i++)\n            {\n                oneDimensional[i] = new Article();\n            }\n            for (int i = 0; i \u003c nrow; i++)\n            {\n                for (int j = 0; j \u003c ncolumn; j++)\n                {\n                    rectangular[i, j] = new Article();\n                    jagged[i][j] = new Article();\n                }\n            }\n\n            int start = Environment.TickCount;\n            for (int i = 0; i \u003c oneDimensional.Length; i++)\n            {\n                oneDimensional[i].Rating = 1.0;\n            }\n            int timeOneDimensional = Environment.TickCount - start;\n\n            start = Environment.TickCount;\n            for (int i = 0; i \u003c nrow; i++)\n            {\n                for (int j = 0; j \u003c ncolumn; j++)\n                {\n                    rectangular[i, j].Rating = 1.0;\n                }\n            }\n            int timeRectangular = Environment.TickCount - start;\n\n            start = Environment.TickCount;\n            for (int i = 0; i \u003c nrow; i++)\n            {\n                for (int j = 0; j \u003c ncolumn; j++)\n                {\n                    jagged[i][j].Rating = 1.0;\n                }\n            }\n            int timeJagged = Environment.TickCount - start;\n\n            Console.WriteLine(\"Число строк nrow: \" + nrow.ToString());\n            Console.WriteLine(\"Число столбцов ncolumn: \" + ncolumn.ToString());\n            Console.WriteLine(\"Число элементов в каждом массиве: \" + (nrow * ncolumn).ToString());\n            Console.WriteLine(\"Время для одномерного массива, мс: \" + timeOneDimensional.ToString());\n            Console.WriteLine(\"Время для двумерного прямоугольного массива, мс: \" + timeRectangular.ToString());\n            Console.WriteLine(\"Время для двумерного ступенчатого массива, мс: \" + timeJagged.ToString());\n        }\n    }\n}", "Part2/IRateAndCopy.cs": "namespace Part2\n{\n    interface IRateAndCopy\n    {\n        double Rating { get; }\n        object DeepCopy();\n    }\n}", "Part2/Person.cs": "using System;\n\nnamespace Part2\n{\n    class Person\n    {\n        private string firstName;\n        private string lastName;\n        private DateTime birthDate;\n\n        public Person(string firstName, string lastName, DateTime birthDate)\n        {\n            this.firstName = firstName;\n            this.lastName = lastName;\n            this.birthDate = birthDate;\n        }\n\n        public Person()\n        {\n            firstName = \"Иван\";\n            lastName = \"Иванов\";\n            birthDate = new DateTime(2000, 1, 1);\n        }\n\n        public string FirstName\n        {\n            get { return firstName; }\n            set { firstName = value; }\n        }\n\n        public string LastName\n        {\n            get { return lastName; }\n            set { lastName = value; }\n        }\n\n        public DateTime BirthDate\n        {\n            get { return birthDate; }\n            set { birthDate = value; }\n        }\n\n        public int Year\n        {\n            get { return birthDate.Year; }\n            set { birthDate = new DateTime(value, birthDate.Month, birthDate.Day); }\n        }\n\n        public override string ToString()\n        {\n            return firstName + \" \" + lastName + \", дата рождения: \" + birthDate.ToShortDateString();\n        }\n\n        public virtual string ToShortString()\n        {\n            return firstName + \" \" + lastName;\n        }\n\n        public override bool Equals(object obj)\n        {\n            if (obj == null)\n            {\n                return false;\n            }\n            if (obj.GetType() != this.GetType())\n            {\n                return false;\n            }\n            Person person = (Person)obj;\n            return firstName == person.firstName && lastName == person.lastName && birthDate == person.birthDate;\n        }\n\n        public static bool operator ==(Person left, Person right)\n        {\n            if (ReferenceEquals(left, right))\n            {\n                return true;\n            }\n            if (ReferenceEquals(left, null) || ReferenceEquals(right, null))\n            {\n                return false;\n            }\n            return left.Equals(right);\n        }\n\n        public static bool operator !=(Person left, Person right)\n        {\n            return !(left == right);\n        }\n\n        public override int GetHashCode()\n        {\n            return firstName.GetHashCode() ^ lastName.GetHashCode() ^ birthDate.GetHashCode();\n        }\n\n        public virtual object DeepCopy()\n        {\n            return new Person(firstName, lastName, birthDate);\n        }\n    }\n}", "Part2/Frequency.cs": "namespace Part2\n{\n    enum Frequency\n    {\n        Weekly,\n        Monthly,\n        Yearly\n    }\n}", "Part2/Article.cs": "namespace Part2\n{\n    class Article : IRateAndCopy\n    {\n        public Person Author { get; set; }\n        public string Title { get; set; }\n        public double Rating { get; set; }\n\n        public Article(Person author, string title, double rating)\n        {\n            Author = author;\n            Title = title;\n            Rating = rating;\n        }\n\n        public Article()\n        {\n            Author = new Person();\n            Title = \"Без названия\";\n            Rating = 0.0;\n        }\n\n        public override string ToString()\n        {\n            return \"Автор: \" + Author.ToString() + \", название: \" + Title + \", рейтинг: \" + Rating.ToString();\n        }\n\n        public virtual object DeepCopy()\n        {\n            Article copy = new Article();\n            copy.Author = (Person)Author.DeepCopy();\n            copy.Title = Title;\n            copy.Rating = Rating;\n            return copy;\n        }\n    }\n}", "Part2/Edition.cs": "using System;\n\nnamespace Part2\n{\n    class Edition\n    {\n        protected string name;\n        protected DateTime releaseDate;\n        protected int circulation;\n\n        public Edition(string name, DateTime releaseDate, int circulation)\n        {\n            this.name = name;\n            this.releaseDate = releaseDate;\n            Circulation = circulation;\n        }\n\n        public Edition()\n        {\n            name = \"Без названия\";\n            releaseDate = new DateTime(2000, 1, 1);\n            circulation = 0;\n        }\n\n        public string Name\n        {\n            get { return name; }\n            set { name = value; }\n        }\n\n        public DateTime ReleaseDate\n        {\n            get { return releaseDate; }\n            set { releaseDate = value; }\n        }\n\n        public int Circulation\n        {\n            get { return circulation; }\n            set\n            {\n                if (value \u003c 0)\n                {\n                    throw new ArgumentOutOfRangeException(\"value\", \"Тираж издания не может быть отрицательным. Допустимые значения: 0 и больше.\");\n                }\n                circulation = value;\n            }\n        }\n\n        public virtual object DeepCopy()\n        {\n            return new Edition(name, releaseDate, circulation);\n        }\n\n        public override bool Equals(object obj)\n        {\n            if (obj == null)\n            {\n                return false;\n            }\n            if (obj.GetType() != this.GetType())\n            {\n                return false;\n            }\n            Edition edition = (Edition)obj;\n            return name == edition.name && releaseDate == edition.releaseDate && circulation == edition.circulation;\n        }\n\n        public static bool operator ==(Edition left, Edition right)\n        {\n            if (ReferenceEquals(left, right))\n            {\n                return true;\n            }\n            if (ReferenceEquals(left, null) || ReferenceEquals(right, null))\n            {\n                return false;\n            }\n            return left.Equals(right);\n        }\n\n        public static bool operator !=(Edition left, Edition right)\n        {\n            return !(left == right);\n        }\n\n        public override int GetHashCode()\n        {\n            return name.GetHashCode() ^ releaseDate.GetHashCode() ^ circulation.GetHashCode();\n        }\n\n        public override string ToString()\n        {\n            return \"Название издания: \" + name + \", дата выхода: \" + releaseDate.ToShortDateString() + \", тираж: \" + circulation.ToString();\n        }\n    }\n}", "Part2/Magazine.cs": "using System;\nusing System.Collections;\nusing System.Text;\n\nnamespace Part2\n{\n    class Magazine : Edition, IRateAndCopy\n    {\n        private Frequency frequency;\n        private ArrayList editors;\n        private ArrayList articles;\n\n        public Magazine(string name, Frequency frequency, DateTime releaseDate, int circulation)\n            : base(name, releaseDate, circulation)\n        {\n            this.frequency = frequency;\n            editors = new ArrayList();\n            articles = new ArrayList();\n        }\n\n        public Magazine()\n            : base()\n        {\n            frequency = Frequency.Monthly;\n            editors = new ArrayList();\n            articles = new ArrayList();\n        }\n\n        public Frequency Frequency\n        {\n            get { return frequency; }\n            set { frequency = value; }\n        }\n\n        public ArrayList Editors\n        {\n            get { return editors; }\n            set { editors = value; }\n        }\n\n        public ArrayList Articles\n        {\n            get { return articles; }\n            set { articles = value; }\n        }\n\n        public double Rating\n        {\n            get\n            {\n                if (articles.Count == 0)\n                {\n                    return 0.0;\n                }\n                double sum = 0.0;\n                for (int i = 0; i \u003c articles.Count; i++)\n                {\n                    Article article = (Article)articles[i];\n                    sum += article.Rating;\n                }\n                return sum / articles.Count;\n            }\n        }\n\n        public Edition Edition\n        {\n            get { return new Edition(name, releaseDate, circulation); }\n            set\n            {\n                name = value.Name;\n                releaseDate = value.ReleaseDate;\n                circulation = value.Circulation;\n            }\n        }\n\n        public void AddArticles(params Article[] newArticles)\n        {\n            for (int i = 0; i \u003c newArticles.Length; i++)\n            {\n                articles.Add(newArticles[i]);\n            }\n        }\n\n        public void AddEditors(params Person[] newEditors)\n        {\n            for (int i = 0; i \u003c newEditors.Length; i++)\n            {\n                editors.Add(newEditors[i]);\n            }\n        }\n\n        public override string ToString()\n        {\n            StringBuilder sb = new StringBuilder();\n            sb.AppendLine(\"Название журнала: \" + name);\n            sb.AppendLine(\"Периодичность: \" + frequency.ToString());\n            sb.AppendLine(\"Дата выхода: \" + releaseDate.ToShortDateString());\n            sb.AppendLine(\"Тираж: \" + circulation.ToString());\n            sb.AppendLine(\"Редакторы:\");\n            for (int i = 0; i \u003c editors.Count; i++)\n            {\n                sb.AppendLine(\"  \" + editors[i].ToString());\n            }\n            sb.AppendLine(\"Статьи:\");\n            for (int i = 0; i \u003c articles.Count; i++)\n            {\n                sb.AppendLine(\"  \" + articles[i].ToString());\n            }\n            return sb.ToString();\n        }\n\n        public virtual string ToShortString()\n        {\n            return \"Название журнала: \" + name + \", периодичность: \" + frequency.ToString() +\n                \", дата выхода: \" + releaseDate.ToShortDateString() + \", тираж: \" + circulation.ToString() +\n                \", средний рейтинг: \" + Rating.ToString(\"F2\");\n        }\n\n        public override object DeepCopy()\n        {\n            Magazine copy = new Magazine(name, frequency, releaseDate, circulation);\n            for (int i = 0; i \u003c editors.Count; i++)\n            {\n                Person editor = (Person)editors[i];\n                copy.editors.Add(editor.DeepCopy());\n            }\n            for (int i = 0; i \u003c articles.Count; i++)\n            {\n                Article article = (Article)articles[i];\n                copy.articles.Add(article.DeepCopy());\n            }\n            return copy;\n        }\n\n        public IEnumerable GetArticlesWithRating(double rating)\n        {\n            for (int i = 0; i \u003c articles.Count; i++)\n            {\n                Article article = (Article)articles[i];\n                if (article.Rating > rating)\n                {\n                    yield return article;\n                }\n            }\n        }\n\n        public IEnumerable GetArticlesWithTitle(string title)\n        {\n            for (int i = 0; i \u003c articles.Count; i++)\n            {\n                Article article = (Article)articles[i];\n                if (article.Title.Contains(title))\n                {\n                    yield return article;\n                }\n            }\n        }\n    }\n}", "Part2/Program.cs": "using System;\n\nnamespace Part2\n{\n    class Program\n    {\n        static void Main(string[] args)\n        {\n            Edition edition1 = new Edition(\"Наука и жизнь\", new DateTime(2026, 12, 1), 50000);\n            Edition edition2 = new Edition(\"Наука и жизнь\", new DateTime(2026, 12, 1), 50000);\n\n            Console.WriteLine(\"Два объекта Edition с совпадающими данными:\");\n            Console.WriteLine(\"edition1: \" + edition1.ToString());\n            Console.WriteLine(\"edition2: \" + edition2.ToString());\n            Console.WriteLine(\"Ссылки равны (ReferenceEquals): \" + ReferenceEquals(edition1, edition2).ToString());\n            Console.WriteLine(\"Объекты равны (edition1 == edition2): \" + (edition1 == edition2).ToString());\n            Console.WriteLine(\"Объекты равны (edition1.Equals(edition2)): \" + edition1.Equals(edition2).ToString());\n            Console.WriteLine(\"Хэш-код edition1: \" + edition1.GetHashCode().ToString());\n            Console.WriteLine(\"Хэш-код edition2: \" + edition2.GetHashCode().ToString());\n            Console.WriteLine();\n\n            try\n            {\n                edition1.Circulation = -100;\n            }\n            catch (ArgumentOutOfRangeException ex)\n            {\n                Console.WriteLine(\"Попытка присвоить тиражу значение -100. Исключение: \" + ex.Message);\n            }\n            Console.WriteLine(\"Тираж edition1 после исключения: \" + edition1.Circulation.ToString());\n            Console.WriteLine();\n\n            Magazine magazine = new Magazine(\"Наука и жизнь\", Frequency.Weekly, new DateTime(2026, 12, 1), 50000);\n            magazine.AddEditors(\n                new Person(\"Илья\", \"Давидовский\", new DateTime(2008, 10, 19)),\n                new Person(\"Анна\", \"Петрова\", new DateTime(1995, 3, 12)));\n            magazine.AddArticles(\n                new Article(new Person(\"Петр\", \"Сидоров\", new DateTime(1990, 7, 5)), \"Космос сегодня\", 4.5),\n                new Article(new Person(\"Мария\", \"Козлова\", new DateTime(1988, 11, 23)), \"Роботы\", 3.2),\n                new Article(new Person(\"Олег\", \"Новиков\", new DateTime(1992, 2, 2)), \"Космос и океан\", 4.8),\n                new Article(new Person(\"Елена\", \"Смирнова\", new DateTime(1999, 6, 15)), \"Лес\", 2.9));\n            Console.WriteLine(\"Объект Magazine после добавления статей и редакторов (ToString):\");\n            Console.WriteLine(magazine.ToString());\n            Console.WriteLine(\"Краткая информация (ToShortString):\");\n            Console.WriteLine(magazine.ToShortString());\n            Console.WriteLine();\n\n            Console.WriteLine(\"Свойство типа Edition объекта Magazine:\");\n            Console.WriteLine(magazine.Edition.ToString());\n            Console.WriteLine();\n\n            Magazine copy = (Magazine)magazine.DeepCopy();\n            magazine.Name = \"Популярная механика\";\n            magazine.Circulation = 1000;\n            Article firstArticle = (Article)magazine.Articles[0];\n            firstArticle.Title = \"Измененная статья\";\n            firstArticle.Rating = 1.0;\n            firstArticle.Author.FirstName = \"Измененный\";\n            Person firstEditor = (Person)magazine.Editors[0];\n            firstEditor.LastName = \"Измененный\";\n\n            Console.WriteLine(\"Исходный объект Magazine после изменений:\");\n            Console.WriteLine(magazine.ToString());\n            Console.WriteLine(\"Полная копия объекта Magazine:\");\n            Console.WriteLine(copy.ToString());\n\n            double limit = 4.0;\n            Console.WriteLine(\"Статьи с рейтингом больше \" + limit.ToString() + \":\");\n            foreach (Article article in copy.GetArticlesWithRating(limit))\n            {\n                Console.WriteLine(\"  \" + article.ToString());\n            }\n            Console.WriteLine();\n\n            string text = \"Космос\";\n            Console.WriteLine(\"Статьи, в названии которых есть строка \\\"\" + text + \"\\\":\");\n            foreach (Article article in copy.GetArticlesWithTitle(text))\n            {\n                Console.WriteLine(\"  \" + article.ToString());\n            }\n        }\n    }\n}"}, "p1": ["Part1/Person.cs", "Part1/Frequency.cs", "Part1/Article.cs", "Part1/Magazine.cs", "Part1/Program.cs"], "p2": ["Part2/IRateAndCopy.cs", "Part2/Person.cs", "Part2/Frequency.cs", "Part2/Article.cs", "Part2/Edition.cs", "Part2/Magazine.cs", "Part2/Program.cs"], "expl": {"1": {"Part1/Person.cs": {"title": "Класс Person (Part1/Person.cs)", "items": ["\u003cb>Поля\u003c/b> \u003ccode>firstName\u003c/code>, \u003ccode>lastName\u003c/code>, \u003ccode>birthDate\u003c/code> — закрытые (\u003ccode>private\u003c/code>), снаружи доступны только через свойства. Это инкапсуляция.", "\u003cb>Конструктор с тремя параметрами\u003c/b> записывает переданные имя, фамилию и дату рождения в поля. \u003ccode>this.firstName\u003c/code> — это поле, \u003ccode>firstName\u003c/code> без this — параметр.", "\u003cb>Конструктор без параметров\u003c/b> ставит значения по умолчанию: Иван Иванов, 01.01.2000.", "\u003cb>Свойства\u003c/b> \u003ccode>FirstName\u003c/code>, \u003ccode>LastName\u003c/code>, \u003ccode>BirthDate\u003c/code> — \u003ccode>get\u003c/code> возвращает поле, \u003ccode>set\u003c/code> записывает в поле новое значение (\u003ccode>value\u003c/code>).", "\u003cb>Свойство Year\u003c/b> (int) — \u003ccode>get\u003c/code> возвращает год из даты рождения (\u003ccode>birthDate.Year\u003c/code>), \u003ccode>set\u003c/code> собирает новую дату с новым годом, но с тем же месяцем и днём.", "\u003cb>ToString()\u003c/b> — переопределение (\u003ccode>override\u003c/code>) метода класса object: строка со всеми полями.", "\u003cb>ToShortString()\u003c/b> — виртуальный метод, возвращает только имя и фамилию. Виртуальный, чтобы наследники могли его переопределить."]}, "Part1/Frequency.cs": {"title": "Перечисление Frequency (Part1/Frequency.cs)", "items": ["\u003ccode>enum Frequency { Weekly, Monthly, Yearly }\u003c/code> — тип с тремя именованными значениями: еженедельно, ежемесячно, ежегодно. Внутри хранится как число 0, 1, 2."]}, "Part1/Article.cs": {"title": "Класс Article (Part1/Article.cs)", "items": ["Три \u003cb>автореализуемых свойства\u003c/b>: \u003ccode>Author\u003c/code> (Person), \u003ccode>Title\u003c/code> (string), \u003ccode>Rating\u003c/code> (double). Компилятор сам создаёт скрытое поле для каждого.", "\u003cb>Конструктор с параметрами\u003c/b> заполняет все три свойства, \u003cb>конструктор без параметров\u003c/b> ставит значения по умолчанию (автор по умолчанию, «Без названия», 0.0).", "\u003cb>ToString()\u003c/b> собирает строку: автор, название, рейтинг."]}, "Part1/Magazine.cs": {"title": "Класс Magazine (Part1/Magazine.cs)", "items": ["\u003cb>Поля\u003c/b>: \u003ccode>name\u003c/code> (название), \u003ccode>frequency\u003c/code> (периодичность), \u003ccode>releaseDate\u003c/code> (дата выхода), \u003ccode>circulation\u003c/code> (тираж), \u003ccode>articles\u003c/code> (массив статей Article[]).", "\u003cb>Конструкторы\u003c/b>: с параметрами (название, периодичность, дата, тираж; список статей пустой) и без параметров (значения по умолчанию).", "\u003cb>Свойства\u003c/b> Name, Frequency, ReleaseDate, Circulation, Articles — доступ к полям.", "\u003cb>AverageRating\u003c/b> (только get) — средний рейтинг статей. Если статей нет, возвращает 0 (чтобы не делить на ноль). Иначе в цикле for складывает рейтинги и делит на количество.", "\u003cb>Индексатор\u003c/b> \u003ccode>this[Frequency value]\u003c/code> (только get) — возвращает true, если периодичность журнала совпадает со значением индекса. Вызывается как \u003ccode>magazine[Frequency.Weekly]\u003c/code>.", "\u003cb>AddArticles(params Article[])\u003c/b> — \u003ccode>params\u003c/code> позволяет передать любое число статей через запятую. Создаётся новый массив размером «старые + новые», в него копируются старые статьи, потом новые, и поле заменяется новым массивом (массив нельзя увеличить, поэтому создаётся новый).", "\u003cb>ToString()\u003c/b> — все поля, включая список статей (через StringBuilder).", "\u003cb>ToShortString()\u003c/b> — все поля без списка статей, но со средним рейтингом."]}, "Part1/Program.cs": {"title": "Program.cs части 1", "items": ["Создаётся Magazine конструктором без параметров, выводится ToShortString().", "Выводятся значения индексатора для Weekly, Monthly, Yearly.", "Всем свойствам присваиваются значения (в том числе массив из двух статей), выводится ToString().", "AddArticles добавляет ещё две статьи, выводится ToString().", "Пользователь вводит nrow и ncolumn одной строкой через пробел, запятую или точку с запятой. \u003ccode>Split\u003c/code> с массивом разделителей разбивает строку, \u003ccode>int.Parse\u003c/code> превращает куски в числа.", "Создаются три массива Article: одномерный на nrow*ncolumn, прямоугольный [nrow, ncolumn], ступенчатый из nrow строк по ncolumn. Все заполняются через конструктор без параметров.", "Для каждого массива замеряется время: \u003ccode>Environment.TickCount\u003c/code> до цикла и после, разность — время в миллисекундах. Внутри замеряемого блока только присваивание \u003ccode>Rating = 1.0\u003c/code>, без создания объектов и без вывода.", "Выводятся nrow, ncolumn и время для каждого типа массива с подписью."]}}, "2": {"Part2/IRateAndCopy.cs": {"title": "Интерфейс IRateAndCopy (Part2/IRateAndCopy.cs)", "items": ["Контракт: свойство \u003ccode>double Rating\u003c/code> (только get) и метод \u003ccode>object DeepCopy()\u003c/code>. Его реализуют Article и Magazine."]}, "Part2/Person.cs": {"title": "Класс Person (Part2/Person.cs)", "items": ["Всё из части 1 плюс:", "\u003cb>Equals(object obj)\u003c/b> — сначала проверка на null и на совпадение типов, потом сравнение имени, фамилии и даты рождения. Равны объекты с одинаковыми данными, а не одинаковые ссылки.", "\u003cb>operator ==\u003c/b> и \u003cb>operator !=\u003c/b> — сначала проверка ссылок (ReferenceEquals), защита от null, затем вызов Equals. Так == согласован с Equals и не падает на null.", "\u003cb>GetHashCode()\u003c/b> — XOR хэш-кодов имени, фамилии и даты. У объектов с одинаковыми данными одинаковый хэш-код.", "\u003cb>DeepCopy()\u003c/b> — создаёт новый объект Person с теми же данными."]}, "Part2/Article.cs": {"title": "Класс Article (Part2/Article.cs)", "items": ["Как в части 1, плюс \u003ccode>: IRateAndCopy\u003c/code>. Свойство Rating уже есть и подходит под интерфейс. \u003cb>DeepCopy()\u003c/b> создаёт новую статью и копию автора через \u003ccode>Author.DeepCopy()\u003c/code>, чтобы копия не делила автора с оригиналом."]}, "Part2/Edition.cs": {"title": "Класс Edition (Part2/Edition.cs)", "items": ["\u003cb>Поля protected\u003c/b>: name, releaseDate, circulation — наследник Magazine может обращаться к ним напрямую.", "Конструктор с параметрами и без параметров.", "Свойства Name, ReleaseDate, Circulation.", "\u003cb>Circulation set\u003c/b> — если значение отрицательное, бросает \u003ccode>ArgumentOutOfRangeException\u003c/code> с сообщением о допустимых значениях.", "\u003cb>DeepCopy()\u003c/b>, \u003cb>Equals\u003c/b>, \u003cb>==\u003c/b>, \u003cb>!=\u003c/b>, \u003cb>GetHashCode\u003c/b>, \u003cb>ToString\u003c/b> — как у Person, но по полям издания."]}, "Part2/Magazine.cs": {"title": "Класс Magazine : Edition, IRateAndCopy (Part2/Magazine.cs)", "items": ["Наследует от Edition название, дату и тираж. Свои поля: \u003ccode>frequency\u003c/code>, \u003ccode>editors\u003c/code> (ArrayList редакторов Person), \u003ccode>articles\u003c/code> (ArrayList статей Article).", "Конструкторы вызывают базовый через \u003ccode>: base(...)\u003c/code> или \u003ccode>: base()\u003c/code>.", "\u003cb>Rating\u003c/b> (только get) — средний рейтинг статей, реализует IRateAndCopy.Rating. Элементы ArrayList имеют тип object, поэтому нужен привод \u003ccode>(Article)\u003c/code>.", "\u003cb>Свойство Edition\u003c/b> — get возвращает \u003cb>новый\u003c/b> объект Edition с данными базового подобъекта; set записывает данные из переданного Edition в поля name, releaseDate, circulation.", "\u003cb>AddArticles(params Article[])\u003c/b>, \u003cb>AddEditors(params Person[])\u003c/b> — добавляют элементы в ArrayList.", "\u003cb>ToString()\u003c/b> — все поля, редакторы и статьи. \u003cb>ToShortString()\u003c/b> — без списков, со средним рейтингом.", "\u003cb>DeepCopy()\u003c/b> (override) — новый Magazine, в его списки добавляются копии каждого редактора и каждой статьи через их DeepCopy(). Поэтому изменение оригинала не меняет копию.", "\u003cb>Итератор GetArticlesWithRating(double rating)\u003c/b> — возвращает IEnumerable, в цикле отдаёт через \u003ccode>yield return\u003c/code> статьи с рейтингом больше заданного.", "\u003cb>Итератор GetArticlesWithTitle(string title)\u003c/b> — отдаёт статьи, в названии которых есть заданная строка (\u003ccode>Contains\u003c/code>).", "\u003ccode>yield return\u003c/code> возвращает элемент и приостанавливает метод до следующего шага foreach."]}, "Part2/Program.cs": {"title": "Program.cs части 2", "items": ["Два Edition с одинаковыми данными: ReferenceEquals = False (разные ссылки), == и Equals = True, хэш-коды одинаковые.", "try/catch: тиражу присваивается -100, ловится ArgumentOutOfRangeException, выводится его сообщение; тираж остаётся прежним.", "Создаётся Magazine, AddEditors и AddArticles добавляют редакторов и статьи, выводится ToString() и ToShortString().", "Выводится свойство Edition.", "DeepCopy создаёт копию; в оригинале меняются название, тираж, статья и её автор, фамилия редактора. Выводятся оригинал и копия — копия не изменилась.", "foreach по GetArticlesWithRating(4.0) — статьи с рейтингом больше 4.", "foreach по GetArticlesWithTitle(\"Космос\") — статьи, в названии которых есть «Космос»."]}, "Part2/Frequency.cs": {"title": "Перечисление Frequency (Part1/Frequency.cs)", "items": ["\u003ccode>enum Frequency { Weekly, Monthly, Yearly }\u003c/code> — тип с тремя именованными значениями: еженедельно, ежемесячно, ежегодно. Внутри хранится как число 0, 1, 2."]}}}, "arrays": ["\u003cb>Одномерный массив\u003c/b> \u003ccode>Article[]\u003c/code> — один блок ссылок подряд. Доступ \u003ccode>a[i]\u003c/code> — одно обращение.", "\u003cb>Двумерный прямоугольный\u003c/b> \u003ccode>Article[,]\u003c/code> — тоже один блок, элементы лежат подряд по строкам. Доступ \u003ccode>a[i, j]\u003c/code> требует вычислить адрес i*ncolumn + j и проверить две границы, поэтому он обычно чуть медленнее одномерного.", "\u003cb>Двумерный ступенчатый\u003c/b> \u003ccode>Article[][]\u003c/code> — массив ссылок на строки, каждая строка — отдельный массив. Доступ \u003ccode>a[i][j]\u003c/code> — два обращения к памяти: сначала найти строку, потом элемент в ней.", "Сами элементы Article — ссылки на объекты, лежащие в куче.", "Обычно быстрее всего одномерный, затем ступенчатый или прямоугольный. Результат зависит от компьютера и запуска; при маленьких размерах время может быть 0 мс, поэтому для демонстрации берём 2000 2000 (4 000 000 элементов). В нашем запуске: одномерный 52 мс, прямоугольный 80 мс, ступенчатый 72 мс."], "diff": ["Появился интерфейс \u003cb>IRateAndCopy\u003c/b> (Rating, DeepCopy).", "Появился базовый класс \u003cb>Edition\u003c/b> (название, дата, тираж), Magazine теперь наследник Edition.", "Список статей вместо массива Article[] хранится в \u003cb>ArrayList\u003c/b>; добавлен список редакторов ArrayList и метод AddEditors.", "Средний рейтинг в Magazine называется \u003cb>Rating\u003c/b> (для интерфейса).", "Добавлены \u003cb>Equals, GetHashCode, ==, !=\u003c/b> в Person и Edition.", "Добавлен \u003cb>DeepCopy\u003c/b> в Person, Article, Edition, Magazine.", "Тираж проверяется: отрицательный — \u003cb>исключение\u003c/b>, в Main проверка через try/catch.", "Добавлено свойство \u003cb>Edition\u003c/b> у Magazine.", "Добавлены два \u003cb>итератора\u003c/b> с yield.", "Индексатор и сравнение массивов были в части 1, в части 2 их нет."], "qs": [{"n": 1, "q": "Что такое свойство?", "a": "Член класса с get и set для доступа к закрытому полю. get возвращает значение, set записывает value."}, {"n": 2, "q": "Чем автореализуемое свойство отличается от обычного?", "a": "У него нет явно объявленного поля, компилятор создаёт его сам: \u003ccode>public string Title { get; set; }\u003c/code>."}, {"n": 3, "q": "Что такое индексатор?", "a": "Свойство с параметром, обращение через квадратные скобки. У нас \u003ccode>magazine[Frequency.Weekly]\u003c/code> проверяет периодичность."}, {"n": 4, "q": "Что делает params?", "a": "Позволяет передать методу любое число аргументов через запятую; внутри это массив."}, {"n": 5, "q": "Зачем override у ToString?", "a": "Чтобы объект выводил свои данные, а не имя типа."}, {"n": 6, "q": "Чем ступенчатый массив отличается от прямоугольного?", "a": "Прямоугольный — один блок памяти; ступенчатый — массив массивов, строки могут быть разной длины и лежат отдельно."}, {"n": 7, "q": "Как измеряется время?", "a": "Environment.TickCount до и после блока, разность в миллисекундах. В блоке только операции с элементами."}, {"n": 8, "q": "Что такое интерфейс?", "a": "Набор методов и свойств без реализации, которые класс обязан реализовать."}, {"n": 9, "q": "Зачем protected?", "a": "Поле доступно классу и его наследникам, но не снаружи."}, {"n": 10, "q": "Что делает : base(...)?", "a": "Вызывает конструктор базового класса."}, {"n": 11, "q": "Чем Equals отличается от == для ссылок?", "a": "По умолчанию оба сравнивают ссылки. Мы переопределили их, чтобы сравнивались данные."}, {"n": 12, "q": "Зачем переопределять GetHashCode вместе с Equals?", "a": "Равные объекты должны иметь одинаковый хэш-код, иначе словари и множества работают неправильно."}, {"n": 13, "q": "Чем глубокая копия отличается от поверхностной?", "a": "Поверхностная копирует ссылки, и копия делит объекты с оригиналом. Глубокая создаёт копии всех вложенных объектов."}, {"n": 14, "q": "Почему ArrayList.Clone() не даёт глубокую копию?", "a": "Он копирует только ссылки на элементы."}, {"n": 15, "q": "Что такое исключение и try/catch?", "a": "Ошибка во время выполнения. throw бросает исключение, catch его перехватывает, программа не падает."}, {"n": 16, "q": "Что такое итератор и yield return?", "a": "Метод, который возвращает элементы по одному для foreach. yield return отдаёт элемент и запоминает место, чтобы продолжить со следующего."}], "quiz": [{"q": "Какой тип у поля articles в классе Magazine части 1?", "o": ["Article[]", "ArrayList", "Article[,]", "List\u003cArticle>"], "c": 0, "e": "В части 1 статьи хранятся в обычном массиве \u003ccode>private Article[] articles;\u003c/code>. ArrayList появляется только в части 2."}, {"q": "Что вернёт magazine[Frequency.Weekly], если у журнала frequency = Frequency.Monthly?", "o": ["true", "false", "Weekly", "Ошибку компиляции"], "c": 1, "e": "Индексатор \u003ccode>this[Frequency value]\u003c/code> возвращает \u003ccode>frequency == value\u003c/code>. Monthly не равно Weekly, поэтому false. В выводе части 1: Weekly: False, Monthly: True."}, {"q": "Что делает set свойства Year в классе Person?", "o": ["Меняет только год, месяц и день оставляет прежними", "Меняет всю дату на 1 января нового года", "Возвращает год рождения", "Меняет год и месяц"], "c": 0, "e": "\u003ccode>birthDate = new DateTime(value, birthDate.Month, birthDate.Day);\u003c/code> — новая дата с новым годом, но с тем же месяцем и днём."}, {"q": "Что позволяет ключевое слово params в AddArticles(params Article[] newArticles)?", "o": ["Передать любое число статей через запятую", "Передать статьи только массивом", "Сделать метод статическим", "Запретить пустой список аргументов"], "c": 0, "e": "params позволяет передать любое число аргументов через запятую; внутри метода это массив. Поэтому в Main статьи перечислены через запятую."}, {"q": "Как в части 1 измеряется время работы с массивами?", "o": ["Environment.TickCount до и после цикла, разность в миллисекундах", "DateTime.Now в секундах", "Stopwatch.Elapsed", "Счётчиком итераций"], "c": 0, "e": "\u003ccode>int start = Environment.TickCount;\u003c/code> ... \u003ccode>int timeOneDimensional = Environment.TickCount - start;\u003c/code>. Внутри замера только присваивание Rating = 1.0."}, {"q": "Какой массив при запуске 2000×2000 (4 000 000 элементов) оказался самым быстрым?", "o": ["Одномерный — 52 мс", "Прямоугольный — 80 мс", "Ступенчатый — 72 мс", "Все одинаково"], "c": 0, "e": "Одномерный 52 мс, ступенчатый 72 мс, прямоугольный 80 мс. Одномерный — один блок, доступ a[i] за одно обращение."}, {"q": "Какие члены объявлены в интерфейсе IRateAndCopy?", "o": ["double Rating { get; } и object DeepCopy()", "ToString() и Equals()", "AddArticles и AddEditors", "Только DeepCopy()"], "c": 0, "e": "Интерфейс задаёт свойство \u003ccode>double Rating\u003c/code> (только get) и метод \u003ccode>object DeepCopy()\u003c/code>. Его реализуют Article и Magazine."}, {"q": "Что произойдёт при edition1.Circulation = -100 в части 2?", "o": ["Будет брошено ArgumentOutOfRangeException, тираж останется 50000", "Тираж станет -100", "Тираж станет 0", "Программа завершится с ошибкой"], "c": 0, "e": "set свойства Circulation при value \u003c 0 делает \u003ccode>throw new ArgumentOutOfRangeException(...)\u003c/code>. Исключение ловится в try/catch, тираж не меняется и остаётся 50000."}, {"q": "Что вернёт ReferenceEquals(edition1, edition2), если у двух Edition одинаковые данные?", "o": ["False", "True", "null", "Исключение"], "c": 0, "e": "Это два разных объекта, ссылки разные, поэтому ReferenceEquals = False. А == и Equals переопределены и сравнивают данные, поэтому дают True."}, {"q": "Зачем в конструкторе Magazine части 2 написано : base(name, releaseDate, circulation)?", "o": ["Чтобы вызвать конструктор базового класса Edition", "Чтобы вызвать конструктор без параметров", "Чтобы создать копию", "Чтобы реализовать интерфейс"], "c": 0, "e": "\u003ccode>: base(...)\u003c/code> вызывает конструктор базового класса. Название, дата и тираж хранятся в Edition, поэтому Magazine передаёт их туда."}, {"q": "Почему после изменения оригинала полная копия Magazine не изменилась?", "o": ["DeepCopy создаёт копии каждого редактора и каждой статьи", "ArrayList.Clone() делает глубокую копию", "Копия хранится в другом типе", "Копия доступна только для чтения"], "c": 0, "e": "DeepCopy создаёт новый Magazine и добавляет в его списки \u003ccode>editor.DeepCopy()\u003c/code> и \u003ccode>article.DeepCopy()\u003c/code>. Копия не делит объекты с оригиналом."}, {"q": "Какие статьи вернёт copy.GetArticlesWithRating(4.0) в части 2?", "o": ["С рейтингом больше 4.0: «Космос сегодня» (4.5) и «Космос и океан» (4.8)", "С рейтингом больше или равно 4.0", "С рейтингом меньше 4.0", "Все статьи"], "c": 0, "e": "Условие \u003ccode>if (article.Rating > rating)\u003c/code> — строго больше. Подходят 4.5 и 4.8; «Роботы» 3.2 и «Лес» 2.9 — нет. Элементы отдаются через yield return."}]}</script>
+<script>
+(function(){
+var D = JSON.parse(document.getElementById("data").textContent);
+var store = {
+  get: function(k){ try { return localStorage.getItem(k); } catch(e) { return null; } },
+  set: function(k,v){ try { localStorage.setItem(k,v); } catch(e) {} }
+};
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+var KW = {};
+"using namespace class interface enum private public protected internal virtual override abstract static void return if else for foreach in new this base true false null try catch finally throw params operator get set value is as ref out readonly sealed const do while switch case break continue default typeof sizeof checked unchecked".split(" ").forEach(function(w){ KW[w]=1; });
+var TY = {};
+"string int double bool object char float long decimal byte short uint ulong DateTime Article Person Magazine Edition Frequency ArrayList StringBuilder IEnumerable IRateAndCopy ArgumentOutOfRangeException Environment Console StringSplitOptions Exception Int32".split(" ").forEach(function(w){ TY[w]=1; });
+function hlLine(line, st){
+  var out = "", i = 0, n = line.length;
+  if (st.inStr) {
+    var j = 0;
+    while (j < n) {
+      if (line[j] === "\\") { j += 2; continue; }
+      if (line[j] === '"') { j++; st.inStr = false; break; }
+      j++;
+    }
+    out += '<span class="s">' + esc(line.slice(0, j)) + '</span>';
+    i = j;
+  }
+  while (i < n) {
+    var c = line[i];
+    if (c === '"') {
+      var j = i + 1;
+      while (j < n) {
+        if (line[j] === "\\") { j += 2; continue; }
+        if (line[j] === '"') { j++; break; }
+        j++;
+      }
+      out += '<span class="s">' + esc(line.slice(i, j)) + '</span>';
+      i = j; continue;
+    }
+    if (c === "'") {
+      var j = i + 1;
+      while (j < n) {
+        if (line[j] === "\\") { j += 2; continue; }
+        if (line[j] === "'") { j++; break; }
+        j++;
+      }
+      out += '<span class="s">' + esc(line.slice(i, j)) + '</span>';
+      i = j; continue;
+    }
+    if (/[A-Za-z_]/.test(c)) {
+      var j = i + 1;
+      while (j < n && /[A-Za-z0-9_]/.test(line[j])) j++;
+      var w = line.slice(i, j);
+      if (KW[w]) out += '<span class="k">' + w + '</span>';
+      else if (TY[w]) out += '<span class="t">' + w + '</span>';
+      else out += esc(w);
+      i = j; continue;
+    }
+    if (/[0-9]/.test(c)) {
+      var j = i + 1;
+      while (j < n && /[0-9.]/.test(line[j])) j++;
+      out += '<span class="n">' + line.slice(i, j) + '</span>';
+      i = j; continue;
+    }
+    out += esc(c);
+    if (".,;()[]{}+=<>:&|".indexOf(c) !== -1) out += "<wbr>";
+    i++;
+  }
+  return out;
+}
+function highlight(src){
+  var lines = src.replace(/\r\n/g, "\n").split("\n");
+  var st = { inStr: false };
+  var h = "";
+  for (var i = 0; i < lines.length; i++) {
+    h += '<span class="row"><span class="ln">' + (i + 1) + '</span><span class="lc">' + (hlLine(lines[i], st) || " ") + '</span></span>';
+  }
+  return h;
+}
+function copyText(text, btn){
+  function done(ok){ var old = btn.textContent; btn.textContent = ok ? "Скопировано" : "Не вышло"; setTimeout(function(){ btn.textContent = old; }, 1400); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e) {}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+  } else fallback();
+}
+var wrap = store.get("kpyap_v2_wrap");
+var wrapOn = wrap === null ? (window.innerWidth < 700) : wrap === "1";
+
+function renderPart(part){
+  var files = part === "1" ? D.p1 : D.p2;
+  var root = document.getElementById("part" + part);
+  var cur = 0;
+  var pills = document.createElement("div"); pills.className = "pills";
+  var card = document.createElement("div"); card.className = "card";
+  var exBox = document.createElement("div");
+  root.appendChild(pills); root.appendChild(card); root.appendChild(exBox);
+  function show(idx){
+    cur = idx;
+    var f = files[idx];
+    Array.prototype.forEach.call(pills.children, function(b, k){ b.className = "pill" + (k === idx ? " on" : ""); });
+    card.innerHTML = "";
+    var tb = document.createElement("div"); tb.className = "toolbar";
+    var nm = document.createElement("span"); nm.className = "fname"; nm.textContent = f;
+    var bw = document.createElement("button"); bw.className = "btn" + (wrapOn ? " on" : ""); bw.textContent = "Перенос строк";
+    var bc = document.createElement("button"); bc.className = "btn"; bc.textContent = "Копировать";
+    tb.appendChild(nm); tb.appendChild(bw); tb.appendChild(bc);
+    var cw = document.createElement("div"); cw.className = "codewrap";
+    var pre = document.createElement("pre"); pre.className = "code" + (wrapOn ? " wrap" : "");
+    pre.innerHTML = highlight(D.codes[f]);
+    cw.appendChild(pre);
+    card.appendChild(tb); card.appendChild(cw);
+    bw.onclick = function(){
+      wrapOn = !wrapOn; store.set("kpyap_v2_wrap", wrapOn ? "1" : "0");
+      Array.prototype.forEach.call(document.querySelectorAll("pre.code"), function(p){ p.classList.toggle("wrap", wrapOn); });
+      Array.prototype.forEach.call(document.querySelectorAll(".btn.wrapbtn"), function(b){ b.classList.toggle("on", wrapOn); });
+      bw.classList.toggle("on", wrapOn);
+    };
+    bw.classList.add("wrapbtn");
+    bc.onclick = function(){ copyText(D.codes[f], bc); };
+    exBox.innerHTML = "";
+    var e = D.expl[part][f];
+    if (e) {
+      var d = document.createElement("details"); d.className = "ex"; d.open = true;
+      var s = document.createElement("summary"); s.textContent = "Разбор: " + e.title.replace(/\s*\(Part\d\/\w+\.cs\)/, "");
+      var b = document.createElement("div"); b.className = "body";
+      var ul = document.createElement("ul");
+      e.items.forEach(function(it){ var li = document.createElement("li"); li.innerHTML = it; ul.appendChild(li); });
+      b.appendChild(ul); d.appendChild(s); d.appendChild(b); exBox.appendChild(d);
+    }
+  }
+  files.forEach(function(f, k){
+    var b = document.createElement("button"); b.className = "pill"; b.textContent = f.split("/")[1];
+    b.onclick = function(){ show(k); };
+    pills.appendChild(b);
+  });
+  show(0);
+}
+renderPart("1");
+renderPart("2");
+
+(function renderRazbor(){
+  var root = document.getElementById("razbor");
+  var h = '<div class="card"><h3>Чем часть 2 отличается от части 1</h3>';
+  D.diff.forEach(function(it, i){ h += '<div class="diff-item"><span class="num">' + (i + 1) + '</span><div>' + it + '</div></div>'; });
+  h += '</div>';
+  h += '<div class="card"><h3>Массивы в памяти</h3><div class="mem">';
+  h += '<div class="m"><b>Одномерный Article[]</b><div class="cells"><span>[0,0]</span><span>[0,1]</span><span>[0,2]</span><span>[1,0]</span><span>[1,1]</span><span>[1,2]</span></div></div>';
+  h += '<div class="m"><b>Прямоугольный Article[,]</b><div class="cells"><span>[0,0]</span><span>[0,1]</span><span>[0,2]</span><span>[1,0]</span><span>[1,1]</span><span>[1,2]</span></div></div>';
+  h += '<div class="m"><b>Ступенчатый Article[][]</b><div class="cells"><span>строка 0 →</span><span>[0,0]</span><span>[0,1]</span><span>[0,2]</span></div><div class="cells gap"><span>строка 1 →</span><span>[1,0]</span><span>[1,1]</span><span>[1,2]</span></div></div>';
+  h += '</div><ul>';
+  D.arrays.forEach(function(it){ h += '<li>' + it + '</li>'; });
+  h += '</ul>';
+  h += '<h3>Замер: 2000 × 2000 = 4 000 000 элементов</h3><div class="bench">';
+  var rows = [["Одномерный", 52, true], ["Ступенчатый", 72, false], ["Прямоугольный", 80, false]];
+  rows.forEach(function(r){
+    h += '<div class="bar' + (r[2] ? " best" : "") + '"><div class="lab"><span>' + r[0] + '</span><b>' + r[1] + ' мс</b></div><div class="track"><div class="fill" style="width:' + Math.round(r[1] / 80 * 100) + '%"></div></div></div>';
+  });
+  h += '</div></div>';
+  root.innerHTML = h;
+})();
+
+(function renderQA(){
+  var list = document.getElementById("qalist");
+  var learned = {};
+  try { learned = JSON.parse(store.get("kpyap_v2_learned") || "{}") || {}; } catch(e) { learned = {}; }
+  function save(){ store.set("kpyap_v2_learned", JSON.stringify(learned)); }
+  function progress(){
+    var c = 0;
+    D.qs.forEach(function(q){ if (learned[q.n]) c++; });
+    document.getElementById("progText").textContent = c + " / " + D.qs.length;
+    document.getElementById("progFill").style.width = (c / D.qs.length * 100) + "%";
+  }
+  D.qs.forEach(function(q){
+    var el = document.createElement("div");
+    el.className = "qa" + (learned[q.n] ? " done" : "");
+    el.setAttribute("data-text", (q.q + " " + q.a).replace(/<[^>]+>/g, "").toLowerCase());
+    el.innerHTML = '<button class="q"><span class="n">' + q.n + '.</span><span>' + q.q + '</span></button><div class="a">' + q.a + '</div><div class="foot"><button class="learn"></button></div>';
+    var lb = el.querySelector(".learn");
+    function lab(){ lb.textContent = learned[q.n] ? "✓ Выучил" : "Выучил"; }
+    lab();
+    el.querySelector(".q").onclick = function(){ el.classList.toggle("open"); };
+    lb.onclick = function(){ learned[q.n] = !learned[q.n]; if (!learned[q.n]) delete learned[q.n]; el.classList.toggle("done", !!learned[q.n]); lab(); save(); progress(); };
+    list.appendChild(el);
+  });
+  progress();
+  document.getElementById("qsearch").addEventListener("input", function(){
+    var v = this.value.trim().toLowerCase();
+    var shown = 0;
+    Array.prototype.forEach.call(list.children, function(el){
+      if (!el.getAttribute("data-text")) return;
+      var ok = !v || el.getAttribute("data-text").indexOf(v) !== -1;
+      el.style.display = ok ? "" : "none";
+      if (ok) shown++;
+    });
+    document.getElementById("qempty").style.display = shown ? "none" : "";
+  });
+})();
+
+(function renderQuiz(){
+  var box = document.getElementById("quizbox");
+  var idx = 0, score = 0;
+  var order = [];
+  function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function start(){
+    idx = 0; score = 0;
+    order = shuffle(D.quiz.map(function(_, i){ return i; }));
+    question();
+  }
+  function question(){
+    var q = D.quiz[order[idx]];
+    var opts = shuffle(q.o.map(function(t, i){ return { t: t, ok: i === q.c }; }));
+    var h = '<div class="qmeta"><span>Вопрос ' + (idx + 1) + ' из ' + D.quiz.length + '</span><span>Верно: ' + score + '</span></div>';
+    h += '<h3>' + esc(q.q) + '</h3><div class="opts"></div>';
+    h += '<div class="expl"></div><button class="next"></button>';
+    box.innerHTML = h;
+    var ob = box.querySelector(".opts");
+    opts.forEach(function(o){
+      var b = document.createElement("button"); b.className = "opt"; b.textContent = o.t;
+      b.onclick = function(){
+        Array.prototype.forEach.call(ob.children, function(x){ x.disabled = true; if (x._ok) x.classList.add("right"); });
+        if (o.ok) score++; else b.classList.add("wrong");
+        var ex = box.querySelector(".expl");
+        ex.innerHTML = "<b>" + (o.ok ? "Верно. " : "Неверно. ") + "</b>" + q.e;
+        ex.classList.add("show");
+        box.querySelector(".qmeta").lastChild.textContent = "Верно: " + score;
+        var nx = box.querySelector(".next");
+        nx.textContent = idx + 1 < D.quiz.length ? "Дальше" : "Результат";
+        nx.classList.add("show");
+      };
+      b._ok = o.ok;
+      ob.appendChild(b);
+    });
+    box.querySelector(".next").onclick = function(){ idx++; if (idx < D.quiz.length) question(); else result(); };
+  }
+  function result(){
+    var msg = score === D.quiz.length ? "Отлично, всё верно!" : score >= 9 ? "Хорошо, почти всё знаешь." : score >= 6 ? "Неплохо, но стоит повторить код." : "Повтори части 1 и 2 и попробуй ещё раз.";
+    box.innerHTML = '<div class="center"><div class="score">' + score + ' / ' + D.quiz.length + '</div><p>' + msg + '</p><button class="next show" id="restart">Пройти заново</button></div>';
+    document.getElementById("restart").onclick = start;
+  }
+  start();
+})();
+
+(function tabs(){
+  var btns = document.querySelectorAll("nav.tabs button");
+  function go(id){
+    Array.prototype.forEach.call(btns, function(b){ b.classList.toggle("on", b.getAttribute("data-tab") === id); });
+    Array.prototype.forEach.call(document.querySelectorAll(".panel"), function(p){ p.classList.toggle("on", p.id === "panel-" + id); });
+    store.set("kpyap_v2_tab", id);
+    window.scrollTo(0, 0);
+  }
+  Array.prototype.forEach.call(btns, function(b){ b.onclick = function(){ go(b.getAttribute("data-tab")); }; });
+  var saved = store.get("kpyap_v2_tab");
+  var ok = false;
+  Array.prototype.forEach.call(btns, function(b){ if (b.getAttribute("data-tab") === saved) ok = true; });
+  go(ok ? saved : "p1");
+})();
+
+(function theme(){
+  var btn = document.getElementById("themeBtn");
+  function apply(t){
+    document.documentElement.setAttribute("data-theme", t);
+    btn.textContent = t === "light" ? "🌙 Тёмная" : "☀️ Светлая";
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", t === "light" ? "#f4f6fa" : "#0f1115");
+  }
+  var t = store.get("kpyap_v2_theme") === "light" ? "light" : "dark";
+  apply(t);
+  btn.onclick = function(){ t = t === "light" ? "dark" : "light"; store.set("kpyap_v2_theme", t); apply(t); };
+})();
+})();
+</script>
+</body>
+</html>
