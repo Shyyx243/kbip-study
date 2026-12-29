@@ -349,16 +349,16 @@ m3.AddArticles(
 <div class="solution"><div class="codewrap"><div class="toolbar"><span>C#</span><button type="button" class="btn copy">Копировать</button></div><pre><code><span class="t">Person</span> anna = <span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Анна&quot;</span>, <span class="s">&quot;Сидорова&quot;</span>, <span class="k">new</span> <span class="t">DateTime</span>(<span class="n">2000</span>, <span class="n">3</span>, <span class="n">15</span>));
 <span class="t">Console</span>.WriteLine(<span class="s">&quot;До изменения: &quot;</span> + anna<wbr>.ToString());
 
-anna<wbr>.Year = <span class="n">1999</span>;
+anna<wbr>.BirthYear = <span class="n">1999</span>;
 <span class="t">Console</span>.WriteLine(<span class="s">&quot;После изменения года: &quot;</span> + anna<wbr>.ToString());
 
 <span class="t">Person</span> copy = (<span class="t">Person</span>)anna<wbr>.DeepCopy();
 copy<wbr>.LastName = <span class="s">&quot;Петрова&quot;</span>;
-copy<wbr>.Year = <span class="n">2001</span>;
+copy<wbr>.BirthYear = <span class="n">2001</span>;
 
 <span class="t">Console</span>.WriteLine(<span class="s">&quot;Исходный человек: &quot;</span> + anna<wbr>.ToString());
 <span class="t">Console</span>.WriteLine(<span class="s">&quot;Копия: &quot;</span> + copy<wbr>.ToString());</code></pre></div><p class="expl"><code>DeepCopy()</code> делает отдельного человека, поэтому новая фамилия и год записываются только в копию.</p></div>
-<p class="note">На листе это свойство называется <code>BirthYear</code>, а во второй части у нас <code>Year</code>.</p>
+
 </article>
 <article class="card task" id="p2-t3">
 <h2>Задание 3</h2>
