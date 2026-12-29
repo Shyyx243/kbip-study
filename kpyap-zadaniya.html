@@ -492,16 +492,16 @@ m<wbr>.AddArticles(
     <span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Анна&quot;</span>, <span class="s">&quot;Лебедева&quot;</span>, birth), <span class="s">&quot;АнТи&quot;</span>, <span class="n">6.0</span>),
     <span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Борис&quot;</span>, <span class="s">&quot;Михайлов&quot;</span>, birth), <span class="s">&quot;Алгебра&quot;</span>, <span class="n">8.0</span>),
     <span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Екатерина&quot;</span>, <span class="s">&quot;Соловьёва&quot;</span>, birth), <span class="s">&quot;Физика&quot;</span>, <span class="n">7.0</span>));
-<span class="t">Console</span>.WriteLine(<span class="s">&quot;Начальный средний рейтинг: &quot;</span> + m<wbr>.Rating);
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Начальный средний рейтинг: &quot;</span> + m<wbr>.AverageRating);
 
 <span class="t">Magazine</span> copy = (<span class="t">Magazine</span>)m<wbr>.DeepCopy();
 ((<span class="t">Article</span>)copy<wbr>.Articles[<span class="n">0</span>]).Rating = <span class="n">9.0</span>;
 
 <span class="t">Console</span>.WriteLine(<span class="s">&quot;Первая статья исходного журнала: &quot;</span> + ((<span class="t">Article</span>)m<wbr>.Articles[<span class="n">0</span>]).ToString());
 <span class="t">Console</span>.WriteLine(<span class="s">&quot;Первая статья копии: &quot;</span> + ((<span class="t">Article</span>)copy<wbr>.Articles[<span class="n">0</span>]).ToString());
-<span class="t">Console</span>.WriteLine(<span class="s">&quot;Средний рейтинг исходного журнала: &quot;</span> + m<wbr>.Rating);
-<span class="t">Console</span>.WriteLine(<span class="s">&quot;Средний рейтинг копии: &quot;</span> + copy<wbr>.Rating);</code></pre></div><p class="expl">Средний рейтинг считается заново при обращении к <code>Rating</code>: у исходного журнала остаётся 7, у копии становится 8.</p></div>
-<p class="note">На листе средний рейтинг — <code>AverageRating</code>, во второй части у нас <code>Rating</code>. Название первой статьи читается неуверенно как «АнТи» (возможно, «АиТи»).</p>
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Средний рейтинг исходного журнала: &quot;</span> + m<wbr>.AverageRating);
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Средний рейтинг копии: &quot;</span> + copy<wbr>.AverageRating);</code></pre></div><p class="expl">Средний рейтинг считается заново при обращении к <code>AverageRating</code>: у исходного журнала остаётся 7, у копии становится 8.</p></div>
+<p class="note">Название первой статьи читается неуверенно как «АнТи» (возможно, «АиТи»).</p>
 </article>
 <article class="card task" id="p2-t9">
 <h2>Задание 9</h2>
@@ -558,7 +558,7 @@ m3.AddArticles(
 {
     <span class="k">for</span> (<span class="t">int</span> j = <span class="n">0</span>; j &lt; magazines<wbr>.Length - <span class="n">1</span> - i; j++)
     {
-        <span class="k">if</span> (magazines[j].Rating &lt; magazines[j + <span class="n">1</span>].Rating)
+        <span class="k">if</span> (magazines[j].AverageRating &lt; magazines[j + <span class="n">1</span>].AverageRating)
         {
             <span class="t">Magazine</span> temp = magazines[j];
             magazines[j] = magazines[j + <span class="n">1</span>];
@@ -580,7 +580,6 @@ m3.AddArticles(
     ((<span class="t">Article</span>)magazines[<span class="n">0</span>].Articles[<span class="n">0</span>]).ToString());
 <span class="t">Console</span>.WriteLine(<span class="s">&quot;Первая статья первого журнала копии массива: &quot;</span> +
     ((<span class="t">Article</span>)copies[<span class="n">0</span>].Articles[<span class="n">0</span>]).ToString());</code></pre></div><p class="expl">Сортировка пузырьком идёт по убыванию среднего рейтинга. Затем каждый журнал копируется отдельно.</p></div>
-<p class="note">На листе средний рейтинг — <code>AverageRating</code>, во второй части у нас <code>Rating</code>.</p>
 </article>
 <a class="totop" href="#">↑ Наверх</a>
 </section>
