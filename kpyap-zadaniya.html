@@ -160,9 +160,9 @@ article<wbr>.Rating = <span class="n">9.0</span>;
 <button type="button" class="btn reveal" hidden aria-expanded="false">Показать решение</button>
 <div class="solution"><div class="codewrap"><div class="toolbar"><span>C#</span><button type="button" class="btn copy">Копировать</button></div><pre><code><span class="t">Magazine</span> magazine = <span class="k">new</span> <span class="t">Magazine</span>(<span class="s">&quot;ScienceToday&quot;</span>, <span class="t">Frequency</span>.Weekly, <span class="k">new</span> <span class="t">DateTime</span>(<span class="n">2025</span>, <span class="n">12</span>, <span class="n">5</span>), <span class="n">3000</span>);
 
-<span class="t">Console</span>.WriteLine(magazine[<span class="t">Frequency</span>.Weekly]);
-<span class="t">Console</span>.WriteLine(magazine[<span class="t">Frequency</span>.Monthly]);
-<span class="t">Console</span>.WriteLine(magazine[<span class="t">Frequency</span>.Yearly]);</code></pre></div><p class="expl">Индексатор вернёт <code>true</code> только для <code>Weekly</code>, потому что журнал еженедельный.</p></div>
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Weekly: &quot;</span> + magazine[<span class="t">Frequency</span>.Weekly]);
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Monthly: &quot;</span> + magazine[<span class="t">Frequency</span>.Monthly]);
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Yearly: &quot;</span> + magazine[<span class="t">Frequency</span>.Yearly]);</code></pre></div><p class="expl">Индексатор вернёт <code>true</code> только для <code>Weekly</code>, потому что журнал еженедельный.</p></div>
 
 </article>
 <article class="card task" id="p1-t8">
@@ -190,9 +190,9 @@ magazine<wbr>.Articles = <span class="k">new</span> <span class="t">Article</spa
 <div class="solution"><div class="codewrap"><div class="toolbar"><span>C#</span><button type="button" class="btn copy">Копировать</button></div><pre><code><span class="t">Magazine</span> magazine = <span class="k">new</span> <span class="t">Magazine</span>(<span class="s">&quot;FutureTech&quot;</span>, <span class="t">Frequency</span>.Monthly, <span class="k">new</span> <span class="t">DateTime</span>(<span class="n">2025</span>, <span class="n">2</span>, <span class="n">1</span>), <span class="n">5000</span>);
 <span class="t">Console</span>.WriteLine(magazine<wbr>.ToShortString());
 
-<span class="t">Console</span>.WriteLine(magazine[<span class="t">Frequency</span>.Weekly]);
-<span class="t">Console</span>.WriteLine(magazine[<span class="t">Frequency</span>.Monthly]);
-<span class="t">Console</span>.WriteLine(magazine[<span class="t">Frequency</span>.Yearly]);
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Weekly: &quot;</span> + magazine[<span class="t">Frequency</span>.Weekly]);
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Monthly: &quot;</span> + magazine[<span class="t">Frequency</span>.Monthly]);
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Yearly: &quot;</span> + magazine[<span class="t">Frequency</span>.Yearly]);
 
 magazine<wbr>.<span class="t">Frequency</span> = <span class="t">Frequency</span>.Yearly;
 magazine<wbr>.Circulation = <span class="n">10000</span>;
@@ -332,15 +332,14 @@ m3.AddArticles(
 <span class="t">Person</span> p2 = <span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Екатерина&quot;</span>, <span class="s">&quot;Иванова&quot;</span>, <span class="k">new</span> <span class="t">DateTime</span>(<span class="n">1998</span>, <span class="n">5</span>, <span class="n">12</span>));
 <span class="t">Person</span> p3 = <span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Екатерина&quot;</span>, <span class="s">&quot;Иванова&quot;</span>, <span class="k">new</span> <span class="t">DateTime</span>(<span class="n">1998</span>, <span class="n">5</span>, <span class="n">12</span>));
 
-<span class="t">Console</span>.WriteLine(p1.ToString());
-<span class="t">Console</span>.WriteLine(p1.ToShortString());
-<span class="t">Console</span>.WriteLine(p2.ToString());
-<span class="t">Console</span>.WriteLine(p2.ToShortString());
-<span class="t">Console</span>.WriteLine(p3.ToString());
-<span class="t">Console</span>.WriteLine(p2.Equals(p3));
-<span class="t">Console</span>.WriteLine(p2 == p3);
-<span class="t">Console</span>.WriteLine(p2 != p3);
-<span class="t">Console</span>.WriteLine(p2.GetHashCode() == p3.GetHashCode());</code></pre></div><p class="expl"><code>p2</code> и <code>p3</code> — разные объекты, но данные одинаковые, поэтому они равны.</p></div>
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Первый человек: &quot;</span> + p1.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Первый человек кратко: &quot;</span> + p1.ToShortString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Второй человек: &quot;</span> + p2.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Второй человек кратко: &quot;</span> + p2.ToShortString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Третий человек: &quot;</span> + p3.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Сравнение второго и третьего: Equals: &quot;</span> + p2.Equals(p3) + <span class="s">&quot;, ==: &quot;</span> + (p2 == p3) +
+    <span class="s">&quot;, !=: &quot;</span> + (p2 != p3) + <span class="s">&quot;, хеш-коды равны: &quot;</span> +
+    (p2.GetHashCode() == p3.GetHashCode()));</code></pre></div><p class="expl"><code>p2</code> и <code>p3</code> — разные объекты, но данные одинаковые, поэтому они равны.</p></div>
 
 </article>
 <article class="card task" id="p2-t2">
@@ -348,17 +347,17 @@ m3.AddArticles(
 <p class="wording">Создать Анну Сидорову, изменить год рождения, затем сделать полную копию и изменить только её.</p>
 <button type="button" class="btn reveal" hidden aria-expanded="false">Показать решение</button>
 <div class="solution"><div class="codewrap"><div class="toolbar"><span>C#</span><button type="button" class="btn copy">Копировать</button></div><pre><code><span class="t">Person</span> anna = <span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Анна&quot;</span>, <span class="s">&quot;Сидорова&quot;</span>, <span class="k">new</span> <span class="t">DateTime</span>(<span class="n">2000</span>, <span class="n">3</span>, <span class="n">15</span>));
-<span class="t">Console</span>.WriteLine(anna<wbr>.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;До изменения: &quot;</span> + anna<wbr>.ToString());
 
 anna<wbr>.Year = <span class="n">1999</span>;
-<span class="t">Console</span>.WriteLine(anna<wbr>.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;После изменения года: &quot;</span> + anna<wbr>.ToString());
 
 <span class="t">Person</span> copy = (<span class="t">Person</span>)anna<wbr>.DeepCopy();
 copy<wbr>.LastName = <span class="s">&quot;Петрова&quot;</span>;
 copy<wbr>.Year = <span class="n">2001</span>;
 
-<span class="t">Console</span>.WriteLine(anna<wbr>.ToString());
-<span class="t">Console</span>.WriteLine(copy<wbr>.ToString());</code></pre></div><p class="expl"><code>DeepCopy()</code> делает отдельного человека, поэтому новая фамилия и год записываются только в копию.</p></div>
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Исходный человек: &quot;</span> + anna<wbr>.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Копия: &quot;</span> + copy<wbr>.ToString());</code></pre></div><p class="expl"><code>DeepCopy()</code> делает отдельного человека, поэтому новая фамилия и год записываются только в копию.</p></div>
 <p class="note">На листе это свойство называется <code>BirthYear</code>, а во второй части у нас <code>Year</code>.</p>
 </article>
 <article class="card task" id="p2-t3">
@@ -366,27 +365,26 @@ copy<wbr>.Year = <span class="n">2001</span>;
 <p class="wording">Создать и изменить статью «ООП», сравнить её с другой такой же статьёй и проверить полную копию.</p>
 <button type="button" class="btn reveal" hidden aria-expanded="false">Показать решение</button>
 <div class="solution"><div class="codewrap"><div class="toolbar"><span>C#</span><button type="button" class="btn copy">Копировать</button></div><pre><code><span class="t">Article</span> a1 = <span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Екатерина&quot;</span>, <span class="s">&quot;Иванова&quot;</span>, <span class="k">new</span> <span class="t">DateTime</span>(<span class="n">1998</span>, <span class="n">5</span>, <span class="n">12</span>)), <span class="s">&quot;ООП&quot;</span>, <span class="n">9.0</span>);
-<span class="t">Console</span>.WriteLine(a1.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;До изменения: &quot;</span> + a1.ToString());
 
 a1.Title = <span class="s">&quot;Информационная безопасность&quot;</span>;
 a1.Rating = <span class="n">10.0</span>;
 a1.Author = <span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Анна&quot;</span>, <span class="s">&quot;Сидорова&quot;</span>, <span class="k">new</span> <span class="t">DateTime</span>(<span class="n">2000</span>, <span class="n">3</span>, <span class="n">15</span>));
-<span class="t">Console</span>.WriteLine(a1.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;После изменения: &quot;</span> + a1.ToString());
 
 <span class="t">Article</span> a2 = <span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Анна&quot;</span>, <span class="s">&quot;Сидорова&quot;</span>, <span class="k">new</span> <span class="t">DateTime</span>(<span class="n">2000</span>, <span class="n">3</span>, <span class="n">15</span>)),
     <span class="s">&quot;Информационная безопасность&quot;</span>, <span class="n">10.0</span>);
-<span class="t">Console</span>.WriteLine(a2.ToString());
-<span class="t">Console</span>.WriteLine(a1.Equals(a2));
-<span class="t">Console</span>.WriteLine(a1 == a2);
-<span class="t">Console</span>.WriteLine(a1 != a2);
-<span class="t">Console</span>.WriteLine(a1.GetHashCode() == a2.GetHashCode());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Вторая статья: &quot;</span> + a2.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Сравнение статей: Equals: &quot;</span> + a1.Equals(a2) + <span class="s">&quot;, ==: &quot;</span> + (a1 == a2) +
+    <span class="s">&quot;, !=: &quot;</span> + (a1 != a2) + <span class="s">&quot;, хеш-коды равны: &quot;</span> +
+    (a1.GetHashCode() == a2.GetHashCode()));
 
 <span class="t">Article</span> copy = (<span class="t">Article</span>)a1.DeepCopy();
 copy<wbr>.Rating = <span class="n">5.0</span>;
 copy<wbr>.Author<wbr>.FirstName = <span class="s">&quot;Мария&quot;</span>;
 
-<span class="t">Console</span>.WriteLine(a1.ToString());
-<span class="t">Console</span>.WriteLine(copy<wbr>.ToString());</code></pre></div><p class="expl">В копии автор тоже новый объект, поэтому замена его имени не трогает исходную статью.</p></div>
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Исходная статья: &quot;</span> + a1.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Копия: &quot;</span> + copy<wbr>.ToString());</code></pre></div><p class="expl">В копии автор тоже новый объект, поэтому замена его имени не трогает исходную статью.</p></div>
 
 </article>
 <article class="card task" id="p2-t4">
@@ -394,17 +392,17 @@ copy<wbr>.Author<wbr>.FirstName = <span class="s">&quot;Мария&quot;</span>;
 <p class="wording">Изменить журнал «Наука», скопировать его и добавить статью только в копию.</p>
 <button type="button" class="btn reveal" hidden aria-expanded="false">Показать решение</button>
 <div class="solution"><div class="codewrap"><div class="toolbar"><span>C#</span><button type="button" class="btn copy">Копировать</button></div><pre><code><span class="t">Magazine</span> m = <span class="k">new</span> <span class="t">Magazine</span>(<span class="s">&quot;Наука&quot;</span>, <span class="t">Frequency</span>.Monthly, <span class="k">new</span> <span class="t">DateTime</span>(<span class="n">2025</span>, <span class="n">1</span>, <span class="n">1</span>), <span class="n">1000</span>);
-<span class="t">Console</span>.WriteLine(m<wbr>.ToShortString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;До изменения: &quot;</span> + m<wbr>.ToShortString());
 
 m<wbr>.<span class="t">Frequency</span> = <span class="t">Frequency</span>.Weekly;
 m<wbr>.Circulation = <span class="n">2000</span>;
-<span class="t">Console</span>.WriteLine(m<wbr>.ToShortString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;После изменения: &quot;</span> + m<wbr>.ToShortString());
 
 <span class="t">Magazine</span> copy = (<span class="t">Magazine</span>)m<wbr>.DeepCopy();
 copy<wbr>.AddArticles(<span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Екатерина&quot;</span>, <span class="s">&quot;Иванова&quot;</span>, <span class="k">new</span> <span class="t">DateTime</span>(<span class="n">2000</span>, <span class="n">1</span>, <span class="n">1</span>)), <span class="s">&quot;ООП&quot;</span>, <span class="n">9.0</span>));
 
-<span class="t">Console</span>.WriteLine(m<wbr>.ToString());
-<span class="t">Console</span>.WriteLine(copy<wbr>.ToString());</code></pre></div><p class="expl">У копии свой список статей, поэтому исходный журнал остаётся пустым.</p></div>
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Исходный журнал:\n&quot;</span> + m<wbr>.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Копия:\n&quot;</span> + copy<wbr>.ToString());</code></pre></div><p class="expl">У копии свой список статей, поэтому исходный журнал остаётся пустым.</p></div>
 
 </article>
 <article class="card task" id="p2-t5">
@@ -412,23 +410,20 @@ copy<wbr>.AddArticles(<span class="k">new</span> <span class="t">Article</span>(
 <p class="wording">Проверить индексатор журнала «Технологии» и сравнить два журнала до и после изменения тиража.</p>
 <button type="button" class="btn reveal" hidden aria-expanded="false">Показать решение</button>
 <div class="solution"><div class="codewrap"><div class="toolbar"><span>C#</span><button type="button" class="btn copy">Копировать</button></div><pre><code><span class="t">Magazine</span> m1 = <span class="k">new</span> <span class="t">Magazine</span>(<span class="s">&quot;Технологии&quot;</span>, <span class="t">Frequency</span>.Monthly, <span class="k">new</span> <span class="t">DateTime</span>(<span class="n">2025</span>, <span class="n">2</span>, <span class="n">1</span>), <span class="n">500</span>);
-<span class="t">Console</span>.WriteLine(m1[<span class="t">Frequency</span>.Weekly]);
-<span class="t">Console</span>.WriteLine(m1[<span class="t">Frequency</span>.Monthly]);
-<span class="t">Console</span>.WriteLine(m1[<span class="t">Frequency</span>.Yearly]);
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Weekly: &quot;</span> + m1[<span class="t">Frequency</span>.Weekly]);
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Monthly: &quot;</span> + m1[<span class="t">Frequency</span>.Monthly]);
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Yearly: &quot;</span> + m1[<span class="t">Frequency</span>.Yearly]);
 
 <span class="t">Magazine</span> m2 = <span class="k">new</span> <span class="t">Magazine</span>(<span class="s">&quot;Технологии&quot;</span>, <span class="t">Frequency</span>.Monthly, <span class="k">new</span> <span class="t">DateTime</span>(<span class="n">2025</span>, <span class="n">2</span>, <span class="n">1</span>), <span class="n">500</span>);
-<span class="t">Console</span>.WriteLine(m1.Equals(m2));
-<span class="t">Console</span>.WriteLine(m1 == m2);
-<span class="t">Console</span>.WriteLine(m1 != m2);
-<span class="t">Console</span>.WriteLine(m1.GetHashCode() == m2.GetHashCode());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;До изменения: Equals: &quot;</span> + m1.Equals(m2) + <span class="s">&quot;, ==: &quot;</span> + (m1 == m2) +
+    <span class="s">&quot;, !=: &quot;</span> + (m1 != m2) + <span class="s">&quot;, хеш-коды равны: &quot;</span> +
+    (m1.GetHashCode() == m2.GetHashCode()));
 
 m2.Circulation = <span class="n">600</span>;
-<span class="t">Console</span>.WriteLine(m1.Circulation);
-<span class="t">Console</span>.WriteLine(m2.Circulation);
-<span class="t">Console</span>.WriteLine(m1.Equals(m2));
-<span class="t">Console</span>.WriteLine(m1 == m2);
-<span class="t">Console</span>.WriteLine(m1 != m2);
-<span class="t">Console</span>.WriteLine(m1.GetHashCode() == m2.GetHashCode());</code></pre></div><p class="expl">Индексатор возвращает <code>true</code>, если периодичность совпадает. После изменения тиража журналы перестают быть равными.</p></div>
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Тираж первого журнала: &quot;</span> + m1.Circulation + <span class="s">&quot;, второго: &quot;</span> + m2.Circulation);
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;После изменения: Equals: &quot;</span> + m1.Equals(m2) + <span class="s">&quot;, ==: &quot;</span> + (m1 == m2) +
+    <span class="s">&quot;, !=: &quot;</span> + (m1 != m2) + <span class="s">&quot;, хеш-коды равны: &quot;</span> +
+    (m1.GetHashCode() == m2.GetHashCode()));</code></pre></div><p class="expl">Индексатор возвращает <code>true</code>, если периодичность совпадает. После изменения тиража журналы перестают быть равными.</p></div>
 
 </article>
 <article class="card task" id="p2-t6">
@@ -445,20 +440,19 @@ m<wbr>.AddArticles(
     <span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Мария&quot;</span>, <span class="s">&quot;Кузнецова&quot;</span>, birth), <span class="s">&quot;Базы данных&quot;</span>, <span class="n">7.0</span>),
     <span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Иван&quot;</span>, <span class="s">&quot;Петров&quot;</span>, birth), <span class="s">&quot;Сети&quot;</span>, <span class="n">8.0</span>));
 
-<span class="t">Console</span>.WriteLine(m<wbr>.ToString());
-<span class="t">Console</span>.WriteLine(m<wbr>.ToShortString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Полная информация:\n&quot;</span> + m<wbr>.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Краткая информация: &quot;</span> + m<wbr>.ToShortString());
 
 <span class="t">Magazine</span> copy = (<span class="t">Magazine</span>)m<wbr>.DeepCopy();
 ((<span class="t">Article</span>)copy<wbr>.Articles[<span class="n">0</span>]).Rating = <span class="n">10.0</span>;
 copy<wbr>.Articles<wbr>.RemoveAt(<span class="n">1</span>);
 
-<span class="t">Console</span>.WriteLine(m<wbr>.ToString());
-<span class="t">Console</span>.WriteLine(copy<wbr>.ToString());
-<span class="t">Console</span>.WriteLine(m<wbr>.ToString() == copy<wbr>.ToString());
-<span class="t">Console</span>.WriteLine(m<wbr>.Equals(copy));
-<span class="t">Console</span>.WriteLine(m == copy);
-<span class="t">Console</span>.WriteLine(m != copy);
-<span class="t">Console</span>.WriteLine(m<wbr>.GetHashCode() == copy<wbr>.GetHashCode());</code></pre></div><p class="expl"><code>ArrayList</code> хранит всё как <code>object</code>, поэтому приводим статью к <code>(Article)</code>. <code>RemoveAt(1)</code> удаляет вторую статью.</p></div>
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Исходный журнал:\n&quot;</span> + m<wbr>.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Копия:\n&quot;</span> + copy<wbr>.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Тексты совпадают: &quot;</span> + (m<wbr>.ToString() == copy<wbr>.ToString()));
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Сравнение: Equals: &quot;</span> + m<wbr>.Equals(copy) + <span class="s">&quot;, ==: &quot;</span> + (m == copy) +
+    <span class="s">&quot;, !=: &quot;</span> + (m != copy) + <span class="s">&quot;, хеш-коды равны: &quot;</span> +
+    (m<wbr>.GetHashCode() == copy<wbr>.GetHashCode()));</code></pre></div><p class="expl"><code>ArrayList</code> хранит всё как <code>object</code>, поэтому приводим статью к <code>(Article)</code>. <code>RemoveAt(1)</code> удаляет вторую статью.</p></div>
 
 </article>
 <article class="card task" id="p2-t7">
@@ -470,25 +464,22 @@ copy<wbr>.Articles<wbr>.RemoveAt(<span class="n">1</span>);
 m1.AddArticles(
     <span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Екатерина&quot;</span>, <span class="s">&quot;Орлова&quot;</span>, birth), <span class="s">&quot;ООП&quot;</span>, <span class="n">9.0</span>),
     <span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Анна&quot;</span>, <span class="s">&quot;Лебедева&quot;</span>, birth), <span class="s">&quot;Право ИБ&quot;</span>, <span class="n">10.0</span>));
-<span class="t">Console</span>.WriteLine(m1.ToString());
-<span class="t">Console</span>.WriteLine(m1.ToShortString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Полная информация:\n&quot;</span> + m1.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Краткая информация: &quot;</span> + m1.ToShortString());
 
 <span class="t">Magazine</span> m2 = <span class="k">new</span> <span class="t">Magazine</span>(<span class="s">&quot;Право&quot;</span>, <span class="t">Frequency</span>.Yearly, <span class="k">new</span> <span class="t">DateTime</span>(<span class="n">2025</span>, <span class="n">3</span>, <span class="n">1</span>), <span class="n">42</span>);
 m2.AddArticles(
     <span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Екатерина&quot;</span>, <span class="s">&quot;Орлова&quot;</span>, birth), <span class="s">&quot;ООП&quot;</span>, <span class="n">9.0</span>),
     <span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Анна&quot;</span>, <span class="s">&quot;Лебедева&quot;</span>, birth), <span class="s">&quot;Право ИБ&quot;</span>, <span class="n">10.0</span>));
-<span class="t">Console</span>.WriteLine(m1.Equals(m2));
-<span class="t">Console</span>.WriteLine(m1 == m2);
-<span class="t">Console</span>.WriteLine(m1 != m2);
-<span class="t">Console</span>.WriteLine(m1.GetHashCode() == m2.GetHashCode());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;До добавления: Equals: &quot;</span> + m1.Equals(m2) + <span class="s">&quot;, ==: &quot;</span> + (m1 == m2) +
+    <span class="s">&quot;, !=: &quot;</span> + (m1 != m2) + <span class="s">&quot;, хеш-коды равны: &quot;</span> +
+    (m1.GetHashCode() == m2.GetHashCode()));
 
 m1.AddArticles(<span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Иван&quot;</span>, <span class="s">&quot;Петров&quot;</span>, birth), <span class="s">&quot;Сети&quot;</span>, <span class="n">8.0</span>));
-<span class="t">Console</span>.WriteLine(m1.Articles<wbr>.Count);
-<span class="t">Console</span>.WriteLine(m2.Articles<wbr>.Count);
-<span class="t">Console</span>.WriteLine(m1.Equals(m2));
-<span class="t">Console</span>.WriteLine(m1 == m2);
-<span class="t">Console</span>.WriteLine(m1 != m2);
-<span class="t">Console</span>.WriteLine(m1.GetHashCode() == m2.GetHashCode());</code></pre></div><p class="expl">Второй журнал создаём заново с теми же данными. После добавления статьи в первый они становятся разными.</p></div>
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Статей в первом журнале: &quot;</span> + m1.Articles<wbr>.Count + <span class="s">&quot;, во втором: &quot;</span> + m2.Articles<wbr>.Count);
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;После добавления: Equals: &quot;</span> + m1.Equals(m2) + <span class="s">&quot;, ==: &quot;</span> + (m1 == m2) +
+    <span class="s">&quot;, !=: &quot;</span> + (m1 != m2) + <span class="s">&quot;, хеш-коды равны: &quot;</span> +
+    (m1.GetHashCode() == m2.GetHashCode()));</code></pre></div><p class="expl">Второй журнал создаём заново с теми же данными. После добавления статьи в первый они становятся разными.</p></div>
 <p class="note">На фото дырка закрывает конец названия журнала. Скорее всего, это «Право», как в задании 10, — сверь с листом.</p>
 </article>
 <article class="card task" id="p2-t8">
@@ -501,15 +492,15 @@ m<wbr>.AddArticles(
     <span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Анна&quot;</span>, <span class="s">&quot;Лебедева&quot;</span>, birth), <span class="s">&quot;АнТи&quot;</span>, <span class="n">6.0</span>),
     <span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Борис&quot;</span>, <span class="s">&quot;Михайлов&quot;</span>, birth), <span class="s">&quot;Алгебра&quot;</span>, <span class="n">8.0</span>),
     <span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Екатерина&quot;</span>, <span class="s">&quot;Соловьёва&quot;</span>, birth), <span class="s">&quot;Физика&quot;</span>, <span class="n">7.0</span>));
-<span class="t">Console</span>.WriteLine(m<wbr>.Rating);
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Начальный средний рейтинг: &quot;</span> + m<wbr>.Rating);
 
 <span class="t">Magazine</span> copy = (<span class="t">Magazine</span>)m<wbr>.DeepCopy();
 ((<span class="t">Article</span>)copy<wbr>.Articles[<span class="n">0</span>]).Rating = <span class="n">9.0</span>;
 
-<span class="t">Console</span>.WriteLine(((<span class="t">Article</span>)m<wbr>.Articles[<span class="n">0</span>]).ToString());
-<span class="t">Console</span>.WriteLine(((<span class="t">Article</span>)copy<wbr>.Articles[<span class="n">0</span>]).ToString());
-<span class="t">Console</span>.WriteLine(m<wbr>.Rating);
-<span class="t">Console</span>.WriteLine(copy<wbr>.Rating);</code></pre></div><p class="expl">Средний рейтинг считается заново при обращении к <code>Rating</code>: у исходного журнала остаётся 7, у копии становится 8.</p></div>
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Первая статья исходного журнала: &quot;</span> + ((<span class="t">Article</span>)m<wbr>.Articles[<span class="n">0</span>]).ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Первая статья копии: &quot;</span> + ((<span class="t">Article</span>)copy<wbr>.Articles[<span class="n">0</span>]).ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Средний рейтинг исходного журнала: &quot;</span> + m<wbr>.Rating);
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Средний рейтинг копии: &quot;</span> + copy<wbr>.Rating);</code></pre></div><p class="expl">Средний рейтинг считается заново при обращении к <code>Rating</code>: у исходного журнала остаётся 7, у копии становится 8.</p></div>
 <p class="note">На листе средний рейтинг — <code>AverageRating</code>, во второй части у нас <code>Rating</code>. Название первой статьи читается неуверенно как «АнТи» (возможно, «АиТи»).</p>
 </article>
 <article class="card task" id="p2-t9">
@@ -518,27 +509,27 @@ m<wbr>.AddArticles(
 <button type="button" class="btn reveal" hidden aria-expanded="false">Показать решение</button>
 <div class="solution"><div class="codewrap"><div class="toolbar"><span>C#</span><button type="button" class="btn copy">Копировать</button></div><pre><code><span class="t">DateTime</span> birth = <span class="k">new</span> <span class="t">DateTime</span>(<span class="n">2000</span>, <span class="n">1</span>, <span class="n">1</span>);
 <span class="t">Magazine</span> m = <span class="k">new</span> <span class="t">Magazine</span>(<span class="s">&quot;Технологии&quot;</span>, <span class="t">Frequency</span>.Monthly, <span class="k">new</span> <span class="t">DateTime</span>(<span class="n">2025</span>, <span class="n">5</span>, <span class="n">1</span>), <span class="n">221</span>);
-<span class="t">Console</span>.WriteLine(m<wbr>.ToShortString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;1. Созданный журнал: &quot;</span> + m<wbr>.ToShortString());
 
-<span class="t">Console</span>.WriteLine(m[<span class="t">Frequency</span>.Weekly]);
-<span class="t">Console</span>.WriteLine(m[<span class="t">Frequency</span>.Monthly]);
-<span class="t">Console</span>.WriteLine(m[<span class="t">Frequency</span>.Yearly]);
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;2. Weekly: &quot;</span> + m[<span class="t">Frequency</span>.Weekly]);
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;2. Monthly: &quot;</span> + m[<span class="t">Frequency</span>.Monthly]);
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;2. Yearly: &quot;</span> + m[<span class="t">Frequency</span>.Yearly]);
 
 m<wbr>.<span class="t">Frequency</span> = <span class="t">Frequency</span>.Weekly;
 m<wbr>.Circulation = <span class="n">333</span>;
 m<wbr>.AddArticles(<span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Екатерина&quot;</span>, <span class="s">&quot;Павлова&quot;</span>, birth), <span class="s">&quot;Проектирование ПО&quot;</span>, <span class="n">9.0</span>));
-<span class="t">Console</span>.WriteLine(m<wbr>.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;3. После изменений:\n&quot;</span> + m<wbr>.ToString());
 
 m<wbr>.AddArticles(
     <span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Анна&quot;</span>, <span class="s">&quot;Лебедева&quot;</span>, birth), <span class="s">&quot;Теория вычислительных процессов&quot;</span>, <span class="n">8.0</span>),
     <span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Борис&quot;</span>, <span class="s">&quot;Михайлов&quot;</span>, birth), <span class="s">&quot;ИБ и право&quot;</span>, <span class="n">10.0</span>));
-<span class="t">Console</span>.WriteLine(m<wbr>.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;4. После добавления статей:\n&quot;</span> + m<wbr>.ToString());
 
 <span class="t">Magazine</span> copy = (<span class="t">Magazine</span>)m<wbr>.DeepCopy();
 copy<wbr>.AddArticles(<span class="k">new</span> <span class="t">Article</span>(<span class="k">new</span> <span class="t">Person</span>(<span class="s">&quot;Екатерина&quot;</span>, <span class="s">&quot;Соловьёва&quot;</span>, birth), <span class="s">&quot;Менеджмент&quot;</span>, <span class="n">7.0</span>));
 ((<span class="t">Article</span>)copy<wbr>.Articles[<span class="n">0</span>]).Rating = <span class="n">1.0</span>;
-<span class="t">Console</span>.WriteLine(m<wbr>.ToString());
-<span class="t">Console</span>.WriteLine(copy<wbr>.ToString());</code></pre></div><p class="expl">Сначала выполняем все изменения с исходным журналом, потом копируем его и меняем только копию.</p></div>
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;5. Исходный журнал:\n&quot;</span> + m<wbr>.ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;5. Копия:\n&quot;</span> + copy<wbr>.ToString());</code></pre></div><p class="expl">Сначала выполняем все изменения с исходным журналом, потом копируем его и меняем только копию.</p></div>
 
 </article>
 <article class="card task" id="p2-t10">
@@ -576,6 +567,7 @@ m3.AddArticles(
     }
 }
 
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Журналы по убыванию среднего рейтинга:&quot;</span>);
 <span class="k">for</span> (<span class="t">int</span> i = <span class="n">0</span>; i &lt; magazines<wbr>.Length; i++)
     <span class="t">Console</span>.WriteLine(magazines[i].ToShortString());
 
@@ -584,8 +576,10 @@ m3.AddArticles(
     copies[i] = (<span class="t">Magazine</span>)magazines[i].DeepCopy();
 
 ((<span class="t">Article</span>)copies[<span class="n">0</span>].Articles[<span class="n">0</span>]).Rating = <span class="n">1.0</span>;
-<span class="t">Console</span>.WriteLine(((<span class="t">Article</span>)magazines[<span class="n">0</span>].Articles[<span class="n">0</span>]).ToString());
-<span class="t">Console</span>.WriteLine(((<span class="t">Article</span>)copies[<span class="n">0</span>].Articles[<span class="n">0</span>]).ToString());</code></pre></div><p class="expl">Сортировка пузырьком идёт по убыванию среднего рейтинга. Затем каждый журнал копируется отдельно.</p></div>
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Первая статья первого журнала исходного массива: &quot;</span> +
+    ((<span class="t">Article</span>)magazines[<span class="n">0</span>].Articles[<span class="n">0</span>]).ToString());
+<span class="t">Console</span>.WriteLine(<span class="s">&quot;Первая статья первого журнала копии массива: &quot;</span> +
+    ((<span class="t">Article</span>)copies[<span class="n">0</span>].Articles[<span class="n">0</span>]).ToString());</code></pre></div><p class="expl">Сортировка пузырьком идёт по убыванию среднего рейтинга. Затем каждый журнал копируется отдельно.</p></div>
 <p class="note">На листе средний рейтинг — <code>AverageRating</code>, во второй части у нас <code>Rating</code>.</p>
 </article>
 <a class="totop" href="#">↑ Наверх</a>
